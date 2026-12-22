@@ -21,6 +21,9 @@
             "com.huziyang.sophisticatedadditions.client.SophisticatedAdditionsClient"
         ]
     },
+    "mixins": [
+        "sophisticatedadditions.mixins.json"
+    ],
     "depends": {
         "minecraft": "~26.4",
         "fabricloader": ">=0.20.1",

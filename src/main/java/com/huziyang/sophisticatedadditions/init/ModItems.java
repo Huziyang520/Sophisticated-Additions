@@ -37,9 +37,9 @@ public class ModItems {
 	};
 
 	public static final DeferredHolder<Item, AlchemyUpgradeItem> ALCHEMY_UPGRADE = ITEMS.register("alchemy_upgrade",
-			() -> new AlchemyUpgradeItem(UNLIMITED, false));
+			() -> new AlchemyUpgradeItem(UNLIMITED, false, 4));
 	public static final DeferredHolder<Item, AlchemyUpgradeItem> ADVANCED_ALCHEMY_UPGRADE = ITEMS.register("advanced_alchemy_upgrade",
-			() -> new AlchemyUpgradeItem(UNLIMITED, true));
+			() -> new AlchemyUpgradeItem(UNLIMITED, true, 8));
 	public static final DeferredHolder<Item, MobCatcherUpgradeItem> MOB_CATCHER_UPGRADE = ITEMS.register("mob_catcher_upgrade",
 			() -> new MobCatcherUpgradeItem(UNLIMITED, false));
 	public static final DeferredHolder<Item, MobCatcherUpgradeItem> ADVANCED_MOB_CATCHER_UPGRADE = ITEMS.register("advanced_mob_catcher_upgrade",

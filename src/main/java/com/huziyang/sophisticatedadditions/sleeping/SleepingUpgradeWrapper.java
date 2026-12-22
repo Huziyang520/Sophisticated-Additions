@@ -25,9 +25,13 @@ public class SleepingUpgradeWrapper extends UpgradeWrapperBase<SleepingUpgradeWr
 		super(storageWrapper, upgrade, upgradeSaveHandler);
 	}
 
-	@Override
-	public boolean hideSettingsTab() {
-		return true;
+	public boolean isKeyInteractionEnabled() {
+		return StateData.getBoolean(upgrade, "keyInteraction", true);
+	}
+
+	public void setKeyInteractionEnabled(boolean enabled) {
+		StateData.setBoolean(upgrade, "keyInteraction", enabled);
+		save();
 	}
 
 	public boolean hasBag() {

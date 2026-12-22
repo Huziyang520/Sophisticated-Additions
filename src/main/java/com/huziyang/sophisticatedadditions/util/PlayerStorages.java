@@ -8,6 +8,7 @@ import net.p3pp3rf1y.sophisticatedcore.inventory.StorageWrapperRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public final class PlayerStorages {
 	private PlayerStorages() {
@@ -28,6 +29,13 @@ public final class PlayerStorages {
 			result.addAll(wrapper.getUpgradeHandler().getWrappersThatImplement(upgradeClass));
 		}
 		return result;
+	}
+
+	public static Optional<IStorageWrapper> wrapperOf(ItemStack stack) {
+		if (stack.isEmpty()) {
+			return Optional.empty();
+		}
+		return StorageWrapperRepository.getExistingStorageWrapper(stack, IStorageWrapper.class);
 	}
 
 	private static void collect(ItemStack stack, List<IStorageWrapper> result) {

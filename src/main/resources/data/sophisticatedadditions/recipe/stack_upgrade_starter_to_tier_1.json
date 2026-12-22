@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:copper_ingot",
+    "P": "minecraft:paper",
+    "T": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " S ",
+    " P ",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedadditions:stack_upgrade_starter_to_tier_1"
+  }
+}

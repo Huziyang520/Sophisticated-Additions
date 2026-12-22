@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_bed_head",
+  "textures": {
+    "east": "sophisticatedadditions:block/sleeping_bag_head_side",
+    "west": "sophisticatedadditions:block/sleeping_bag_head_side",
+    "up": "sophisticatedadditions:block/sleeping_bag_head_up",
+    "particle": "sophisticatedadditions:block/sleeping_bag_head_up"
+  }
+}

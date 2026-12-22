@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "minecraft:ghast_tear",
+    "A": "minecraft:glistering_melon_slice",
+    "B": "sophisticatedadditions:alchemy_upgrade",
+    "G": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    " T ",
+    "ABA",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedadditions:advanced_alchemy_upgrade"
+  }
+}

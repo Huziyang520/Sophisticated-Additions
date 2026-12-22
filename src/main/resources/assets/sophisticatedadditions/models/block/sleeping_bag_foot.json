@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/template_bed_foot",
+  "textures": {
+    "east": "sophisticatedadditions:block/sleeping_bag_foot_side",
+    "west": "sophisticatedadditions:block/sleeping_bag_foot_side",
+    "south": "sophisticatedadditions:block/sleeping_bag_foot_side",
+    "up": "sophisticatedadditions:block/sleeping_bag_foot_up",
+    "particle": "sophisticatedadditions:block/sleeping_bag_foot_up"
+  }
+}

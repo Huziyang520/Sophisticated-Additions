@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:diamond",
+    "A": "minecraft:gold_ingot",
+    "B": "sophisticatedadditions:mob_catcher_upgrade",
+    "E": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    " D ",
+    "ABA",
+    " E "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedadditions:advanced_mob_catcher_upgrade"
+  }
+}

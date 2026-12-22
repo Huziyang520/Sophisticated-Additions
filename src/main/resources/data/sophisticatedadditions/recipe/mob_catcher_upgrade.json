@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:lead",
+    "S": "minecraft:string",
+    "B": "minecraft:leather",
+    "I": "minecraft:iron_bars"
+  },
+  "pattern": [
+    " L ",
+    "SBS",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedadditions:mob_catcher_upgrade"
+  }
+}

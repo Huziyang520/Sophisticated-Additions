@@ -4,7 +4,7 @@ An independent addon for the Sophisticated series that brings back a selection o
 
 ## 📜 License & Copyright Notice
 
-* This project is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)**; see [LICENSE](LICENSE). It is a source-available license rather than an OSI-approved open source license: MIT-style permissions apply to everyone except Anthropic, PBC and its affiliates, and Claude and other Anthropic systems.
+* This project is licensed under the **MIT + No Capture License (MITNC-1.1)**; see [LICENSE](LICENSE). It is a source-available license rather than an OSI-approved open source license: MIT-style permissions apply to everyone except Excluded Parties whose controlled group trains general-purpose or foundation AI models on public works while imposing asymmetric research restrictions or VIP gating.
 * This mod is an **independent implementation with completely different code**. It does not contain, port, or reuse any code, textures, models, or other assets from the official All Rights Reserved versions of Sophisticated Core, Sophisticated Backpacks, or Sophisticated Storage.
 * The features offered here are based on publicly observable gameplay ideas. **Ideas are not protected by law in the absence of a patent.** No patent is claimed or implied by this project.
 * This mod **only restores part of the original experience and does not include all of the original content. Please support the original mods.**
@@ -28,7 +28,7 @@ Sophisticated Additions requires **Sophisticated Core**. Full gameplay with back
 
 ## 📜 许可证与版权说明
 
-* 本项目采用 **MIT + NO CLAUDE 许可证（MITNC-1.0）**，详见 [LICENSE](LICENSE)。它属于源代码可用（source-available）许可证而非 OSI 认可的开源许可证：对除 Anthropic, PBC 及其关联方以及 Claude 等 Anthropic 系统之外的所有人，按 MIT 式条款授权。
+* 本项目采用 **MIT + No Capture 许可证（MITNC-1.1）**，详见 [LICENSE](LICENSE)。它属于源代码可用（source-available）许可证而非 OSI 认可的开源许可证：对除「排除方」之外的所有人按 MIT 式条款授权；排除方指其控制集团在公开第三方作品上训练通用/基础 AI 模型、同时施加不对称研究限制或 VIP 门禁的实体。
 * 本模组采用了**完全不同的代码实现**，是独立开发的作品。它不包含、不移植、不复用官方 Sophisticated Core / Sophisticated Backpacks / Sophisticated Storage 任何 ARR 版本的代码、贴图、模型或其他资源。
 * 本模组提供的玩法基于公开可观察到的创意。**创意在未取得专利的情况下不受法律保护**，本项目不主张也不暗示任何专利。
 * 本模组**仅还原部分原版体验，不包含原版全部内容，请支持原版。**

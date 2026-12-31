@@ -28,14 +28,3 @@ rootProject.name = 'sophisticatedadditions'
 includeBuild('build-logic')
 include 'common', 'fabric'
 
-allprojects {
-    repositories {
-        maven {
-            name = 'BMCLAPI'
-            url = 'https://bmclapi2.bangbang93.com/maven'
-            content {
-                includeGroupByRegex 'net\\.neoforged.*'
-            }
-        }
-    }
-}

@@ -8,6 +8,11 @@ neoForge {
 }
 
 repositories {
+    maven {
+        name = 'BMCLAPI'
+        url = 'https://bmclapi2.bangbang93.com/maven'
+        content { includeGroupByRegex 'net\\.neoforged.*' }
+    }
     mavenLocal()
     maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
     mavenCentral()

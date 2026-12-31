@@ -8,8 +8,9 @@
     "ServerPlayerGameModeAccessor",
     "SlotAccessMenuInvoker",
     "StorageContainerMenuBaseMixin",
-    "StorageScreenBaseMixin",
     "ZombieVillagerAccessor"
   ],
-  "client": []
+  "client": [
+    "StorageScreenBaseMixin"
+  ]
 }

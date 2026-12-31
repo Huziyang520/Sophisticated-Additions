@@ -1,5 +1,6 @@
 package com.huziyang.sophisticatedadditions.alchemy;
 
+import com.huziyang.sophisticatedadditions.config.Config;
 import com.huziyang.sophisticatedadditions.init.ModDataComponents;
 import com.huziyang.sophisticatedadditions.mixin.ZombieVillagerAccessor;
 import net.minecraft.core.BlockPos;
@@ -37,8 +38,6 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrapper, AlchemyUpgradeItem> implements ITickableUpgrade {
-	private static final int SCAN_PERIOD_TICKS = 5;
-	private static final int SCAN_RANGE = 3;
 	private long nextScanTick;
 	private boolean consuming;
 	@Nullable
@@ -139,7 +138,8 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 		if (entity instanceof LivingEntity living) {
 			tryUseOn(living);
 		} else {
-			for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(SCAN_RANGE), this::isTargetAllowed)) {
+			int scanRange = Config.ALCHEMY_SCAN_RANGE.getAsInt();
+			for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(scanRange), this::isTargetAllowed)) {
 				tryUseOn(candidate);
 				if (consuming) {
 					break;
@@ -147,7 +147,7 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 			}
 		}
 		if (!consuming) {
-			nextScanTick = level.getGameTime() + SCAN_PERIOD_TICKS;
+			nextScanTick = level.getGameTime() + Config.ALCHEMY_SCAN_INTERVAL_TICKS.getAsInt();
 		}
 	}
 
@@ -172,7 +172,7 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 				}
 			}
 		}
-		nextScanTick = level.getGameTime() + SCAN_PERIOD_TICKS;
+		nextScanTick = level.getGameTime() + Config.ALCHEMY_SCAN_INTERVAL_TICKS.getAsInt();
 	}
 
 	private ItemStack applyConsumedItem(Level level, LivingEntity target, ItemStack single) {

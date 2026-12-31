@@ -2,14 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": "minecraft:diamond",
-    "P": "minecraft:paper",
-    "T": "minecraft:netherite_ingot"
+    "K": "#c:storage_blocks/netherite",
+    "W": "#minecraft:wool"
   },
   "pattern": [
-    " S ",
-    " P ",
-    " T "
+    "KKK",
+    "KWK",
+    "KKK"
   ],
   "result": {
     "count": 1,

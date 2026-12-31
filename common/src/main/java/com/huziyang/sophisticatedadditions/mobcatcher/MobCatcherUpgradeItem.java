@@ -1,5 +1,6 @@
 package com.huziyang.sophisticatedadditions.mobcatcher;
 
+import com.huziyang.sophisticatedadditions.config.Config;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.p3pp3rf1y.sophisticatedcore.api.IStorageWrapper;
@@ -50,7 +51,7 @@ public class MobCatcherUpgradeItem extends UpgradeItemBase<MobCatcherUpgradeWrap
 			return UpgradeSlotChangeResult.success();
 		}
 		for (CapturedMob mob : MobCatcherHelper.getCapturedMobs(storageWrapper)) {
-			if (mob.hostile() || mob.cost() > MobCatcherUpgradeWrapper.BASIC_MAX_SLOT_COST) {
+			if (mob.hostile() || mob.cost() > Config.MOB_CATCHER_BASIC_MAX_SLOT_COST.getAsInt()) {
 				return UpgradeSlotChangeResult.fail(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_mobs_need_advanced"),
 						Set.of(upgradeSlot), MobCatcherHelper.getOccupiedSlots(storageWrapper), Set.of());
 			}

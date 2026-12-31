@@ -1,7 +1,10 @@
 package com.huziyang.sophisticatedadditions.fabric;
 
 import com.huziyang.sophisticatedadditions.SophisticatedAdditions;
+import com.huziyang.sophisticatedadditions.config.Config;
 import com.huziyang.sophisticatedadditions.init.ModItems;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +25,7 @@ public class SophisticatedAdditionsFabric implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ConfigRegistry.INSTANCE.register(SophisticatedAdditions.MOD_ID, ModConfig.Type.SYNCED, Config.SPEC);
 		SophisticatedAdditions.initializeCommon();
 		TABS.register();
 		FabricEvents.register();

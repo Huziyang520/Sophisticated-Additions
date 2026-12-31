@@ -19,6 +19,9 @@
         ],
         "client": [
             "com.huziyang.sophisticatedadditions.fabric.SophisticatedAdditionsFabricClient"
+        ],
+        "modmenu": [
+            "com.huziyang.sophisticatedadditions.fabric.FabricModMenuIntegration"
         ]
     },
     "mixins": [
@@ -29,9 +32,11 @@
         "fabricloader": ">=${fabric_loader_version}",
         "java": ">=${java_version}",
         "fabric-api": "*",
-        "sophisticatedcore": ">=1.2.11.2"
+        "sophisticatedcore": ">=1.2.11.2",
+        "forgeconfigapiport": ">=26.4.1"
     },
     "suggests": {
-        "sophisticatedbackpacks": "*"
+        "sophisticatedbackpacks": "*",
+        "modmenu": "*"
     }
 }

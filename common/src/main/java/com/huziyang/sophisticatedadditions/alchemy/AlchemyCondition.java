@@ -1,5 +1,6 @@
 package com.huziyang.sophisticatedadditions.alchemy;
 
+import com.huziyang.sophisticatedadditions.config.Config;
 import com.huziyang.sophisticatedadditions.mixin.ServerPlayerGameModeAccessor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -49,7 +50,7 @@ public enum AlchemyCondition {
 	}
 
 	public float defaultValue() {
-		return this == HURT ? 0.75F : -1.0F;
+		return this == HURT ? (float) Config.ALCHEMY_HURT_DEFAULT_THRESHOLD.getAsDouble() : -1.0F;
 	}
 
 	public AlchemyCondition next() {

@@ -1,5 +1,6 @@
 package com.huziyang.sophisticatedadditions.mobcatcher;
 
+import com.huziyang.sophisticatedadditions.config.Config;
 import com.huziyang.sophisticatedadditions.init.ModDataComponents;
 import com.huziyang.sophisticatedadditions.mixin.SlotAccessMenuInvoker;
 import com.huziyang.sophisticatedadditions.util.PlayerStorages;
@@ -183,8 +184,11 @@ public final class MobCatcherHelper {
 		if (entity instanceof Player) {
 			return "players_blocked";
 		}
-		if (!player.isCreative() && (entity instanceof EnderDragon || entity instanceof WitherBoss)) {
-			return "boss_blocked";
+		if (entity instanceof EnderDragon || entity instanceof WitherBoss) {
+			boolean creativeAllowed = player.isCreative() && Config.MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE.get();
+			if (!creativeAllowed) {
+				return "boss_blocked";
+			}
 		}
 		if (entity.getType().builtInRegistryHolder().is(CAPTURING_NOT_SUPPORTED)) {
 			return "blocklisted";

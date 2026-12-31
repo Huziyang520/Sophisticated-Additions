@@ -1,5 +1,6 @@
 package com.huziyang.sophisticatedadditions.mobcatcher;
 
+import com.huziyang.sophisticatedadditions.config.Config;
 import com.huziyang.sophisticatedadditions.init.ModDataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -25,9 +26,6 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgradeWrapper, MobCatcherUpgradeItem> {
-	public static final int BASIC_MAX_SLOT_COST = 18;
-	public static final int ADVANCED_MAX_SLOT_COST = 72;
-
 	public MobCatcherUpgradeWrapper(IStorageWrapper storageWrapper, ItemStack upgrade, Consumer<ItemStack> upgradeSaveHandler) {
 		super(storageWrapper, upgrade, upgradeSaveHandler);
 	}
@@ -47,7 +45,7 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 	}
 
 	public int getMaxSlotCost() {
-		return isAdvanced() ? ADVANCED_MAX_SLOT_COST : BASIC_MAX_SLOT_COST;
+		return isAdvanced() ? Config.MOB_CATCHER_ADVANCED_MAX_SLOT_COST.getAsInt() : Config.MOB_CATCHER_BASIC_MAX_SLOT_COST.getAsInt();
 	}
 
 	public List<CapturedMob> getCapturedMobs() {
@@ -155,9 +153,10 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 		double width = Math.max(0.25D, entity.getBbWidth());
 		double height = Math.max(0.25D, entity.getBbHeight());
 		double maxHealth = Math.max(1.0D, Math.max(entity.getMaxHealth(), entity.getHealth()));
-		double rawCost = 1.0D + width * height * 1.5D + maxHealth / 12.0D;
+		double rawCost = 1.0D + width * height * Config.MOB_CATCHER_SIZE_COST_FACTOR.getAsDouble()
+				+ maxHealth / Config.MOB_CATCHER_HEALTH_COST_DIVISOR.getAsDouble();
 		if (hostile) {
-			rawCost *= 1.5D;
+			rawCost *= Config.MOB_CATCHER_HOSTILE_COST_MULTIPLIER.getAsDouble();
 		}
 		return Math.max(1, (int) Math.ceil(rawCost));
 	}

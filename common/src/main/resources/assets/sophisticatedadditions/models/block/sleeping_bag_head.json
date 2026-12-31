@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sophisticatedadditions:block/sleeping_bag_head_top",
+    "top": "sophisticatedadditions:block/sleeping_bag_head_top",
+    "side": "sophisticatedadditions:block/sleeping_bag_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "down": { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#top" },
+        "north": { "uv": [0, 0, 16, 2], "texture": "#side" },
+        "south": { "uv": [0, 0, 16, 2], "texture": "#side" },
+        "west": { "uv": [0, 0, 16, 2], "texture": "#side" },
+        "east": { "uv": [0, 0, 16, 2], "texture": "#side" }
+      }
+    },
+    {
+      "name": "pillow",
+      "from": [2, 2, 1],
+      "to": [14, 4, 8],
+      "faces": {
+        "down": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "up": { "uv": [1, 1, 15, 7], "texture": "#top" },
+        "north": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "south": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "west": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "east": { "uv": [0, 14, 16, 16], "texture": "#side" }
+      }
+    }
+  ]
+}

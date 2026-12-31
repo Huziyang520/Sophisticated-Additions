@@ -1,0 +1,55 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    version = neoforge_version
+}
+
+repositories {
+    mavenLocal()
+    maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    compileOnly("net.fabricmc:fabric-loader:${fabric_loader_version}")
+    compileOnly("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+    compileOnly("sophisticatedcore:sophisticatedcore:${core_version}")
+    compileOnly("javax.annotation:javax.annotation-api:1.3.2")
+    compileOnly("com.google.code.findbugs:jsr305:3.0.2")
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+configurations.matching { it.name in ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'] }.configureEach {
+    attributes {
+        attribute(loaderAttribute, 'common')
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'common')
+            }
+        }
+    }
+}

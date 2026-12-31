@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sophisticatedadditions:block/sleeping_bag_foot_top",
+    "top": "sophisticatedadditions:block/sleeping_bag_foot_top",
+    "side": "sophisticatedadditions:block/sleeping_bag_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "down": { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#top" },
+        "north": { "uv": [0, 0, 16, 2], "texture": "#side" },
+        "south": { "uv": [0, 0, 16, 2], "texture": "#side" },
+        "west": { "uv": [0, 0, 16, 2], "texture": "#side" },
+        "east": { "uv": [0, 0, 16, 2], "texture": "#side" }
+      }
+    },
+    {
+      "name": "rolled_end",
+      "from": [1, 2, 11],
+      "to": [15, 4, 16],
+      "faces": {
+        "down": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "up": { "uv": [1, 9, 15, 15], "texture": "#top" },
+        "north": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "south": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "west": { "uv": [0, 14, 16, 16], "texture": "#side" },
+        "east": { "uv": [0, 14, 16, 16], "texture": "#side" }
+      }
+    }
+  ]
+}

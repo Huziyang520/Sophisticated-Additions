@@ -4,6 +4,7 @@ import com.huziyang.sophisticatedadditions.stack.StackConversionItem;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -22,25 +23,20 @@ public abstract class StorageContainerMenuBaseMixin {
 	@Shadow
 	protected abstract boolean isUpgradeSlot(int slot);
 
-	@Shadow
-	public abstract ItemStack getCarried();
-
-	@Shadow
-	public abstract void setCarried(ItemStack stack);
-
-	@Shadow
-	public abstract Slot getSlot(int slotId);
+	private AbstractContainerMenu sophisticatedAdditions$menu() {
+		return (AbstractContainerMenu) (Object) this;
+	}
 
 	@Inject(method = "clicked", at = @At("HEAD"), cancellable = true)
 	private void sophisticatedAdditions$handleConversion(int slotId, int dragType, ContainerInput clickType, Player player, CallbackInfo ci) {
 		if (clickType != ContainerInput.PICKUP || dragType != 1 || slotId < 0 || slotId >= getTotalSlotsNumber() || !isUpgradeSlot(slotId)) {
 			return;
 		}
-		ItemStack carried = getCarried();
+		ItemStack carried = sophisticatedAdditions$menu().getCarried();
 		if (!(carried.getItem() instanceof StackConversionItem conversion)) {
 			return;
 		}
-		Slot slot = getSlot(slotId);
+		Slot slot = sophisticatedAdditions$menu().getSlot(slotId);
 		ItemStack slotStack = slot.getItem();
 		if (conversion.canConvert(slotStack)) {
 			ItemStack target = conversion.getTargetUpgradeStack();
@@ -50,7 +46,7 @@ public abstract class StorageContainerMenuBaseMixin {
 				if (!player.isCreative()) {
 					carried.shrink(1);
 					if (carried.isEmpty()) {
-						setCarried(ItemStack.EMPTY);
+						sophisticatedAdditions$menu().setCarried(ItemStack.EMPTY);
 					}
 				}
 				if (!player.level().isClientSide()) {

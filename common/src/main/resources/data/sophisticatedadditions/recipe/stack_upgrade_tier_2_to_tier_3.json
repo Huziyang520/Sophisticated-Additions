@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "Y": "#c:storage_blocks/diamond",
+    "Y": "minecraft:diamond_block",
     "W": "#minecraft:wool"
   },
   "pattern": [

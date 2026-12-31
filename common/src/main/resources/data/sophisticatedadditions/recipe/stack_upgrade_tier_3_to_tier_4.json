@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "K": "#c:storage_blocks/netherite",
+    "K": "minecraft:netherite_block",
     "W": "#minecraft:wool"
   },
   "pattern": [

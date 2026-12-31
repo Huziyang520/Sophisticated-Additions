@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "O": "#c:storage_blocks/gold",
+    "O": "minecraft:gold_block",
     "P": "sophisticatedadditions:stack_upgrade_starter_to_tier_1"
   },
   "pattern": [

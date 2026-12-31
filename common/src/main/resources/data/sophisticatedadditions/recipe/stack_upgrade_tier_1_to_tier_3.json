@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "Y": "#c:storage_blocks/diamond",
+    "Y": "minecraft:diamond_block",
     "P": "sophisticatedadditions:stack_upgrade_tier_1_to_tier_2"
   },
   "pattern": [

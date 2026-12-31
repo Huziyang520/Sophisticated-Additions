@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "R": "#c:storage_blocks/iron",
+    "R": "minecraft:iron_block",
     "W": "#minecraft:wool"
   },
   "pattern": [

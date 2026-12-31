@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "O": "#c:storage_blocks/gold",
+    "O": "minecraft:gold_block",
     "W": "#minecraft:wool"
   },
   "pattern": [

@@ -5,6 +5,10 @@ plugins {
 
 repositories {
     maven {
+        name = 'Fuzs Mod Resources'
+        url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+    }
+    maven {
         name = 'BMCLAPI'
         url = 'https://bmclapi2.bangbang93.com/maven'
         content { includeGroupByRegex 'net\\.neoforged.*' }

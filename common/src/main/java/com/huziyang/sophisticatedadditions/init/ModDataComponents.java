@@ -2,6 +2,7 @@ package com.huziyang.sophisticatedadditions.init;
 
 import com.huziyang.sophisticatedadditions.SophisticatedAdditions;
 import com.huziyang.sophisticatedadditions.alchemy.AlchemyFilterEntry;
+import com.huziyang.sophisticatedadditions.mobcatcher.CapturedMob;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.component.CustomData;
@@ -18,6 +19,9 @@ public class ModDataComponents {
 
 	public static final Supplier<DataComponentType<List<AlchemyFilterEntry>>> ALCHEMY_FILTERS = COMPONENTS.register("alchemy_filters",
 			() -> new DataComponentType.Builder<List<AlchemyFilterEntry>>().persistent(AlchemyFilterEntry.LIST_CODEC).networkSynchronized(AlchemyFilterEntry.LIST_STREAM_CODEC).build());
+
+	public static final Supplier<DataComponentType<List<CapturedMob>>> MOB_CATCHER_CAPTURED = COMPONENTS.register("mob_catcher_captured",
+			() -> new DataComponentType.Builder<List<CapturedMob>>().persistent(CapturedMob.LIST_CODEC).networkSynchronized(CapturedMob.LIST_STREAM_CODEC).build());
 
 	public static final Supplier<DataComponentType<Boolean>> ALCHEMY_MATCH_ALL = COMPONENTS.register("alchemy_match_all",
 			() -> new DataComponentType.Builder<Boolean>().persistent(com.mojang.serialization.Codec.BOOL).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.BOOL).build());

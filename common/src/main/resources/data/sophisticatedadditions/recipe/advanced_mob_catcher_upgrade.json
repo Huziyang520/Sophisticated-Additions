@@ -2,15 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": "minecraft:diamond",
-    "A": "minecraft:gold_ingot",
     "B": "sophisticatedadditions:mob_catcher_upgrade",
-    "E": "minecraft:ender_pearl"
+    "G": "minecraft:gold_ingot",
+    "E": "minecraft:ender_eye",
+    "D": "minecraft:diamond",
+    "S": "minecraft:soul_sand"
   },
   "pattern": [
-    " D ",
-    "ABA",
-    " E "
+    "GEG",
+    "DBD",
+    " S "
   ],
   "result": {
     "count": 1,

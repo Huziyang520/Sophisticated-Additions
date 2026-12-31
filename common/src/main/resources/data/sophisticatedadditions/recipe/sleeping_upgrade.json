@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": "minecraft:cyan_wool",
-    "B": "minecraft:leather",
+    "B": "sophisticatedbackpacks:upgrade_base",
+    "W": "minecraft:white_wool",
     "L": "minecraft:leather"
   },
   "pattern": [
-    " C ",
-    "CBC",
+    " L ",
+    "WBW",
     " L "
   ],
   "result": {

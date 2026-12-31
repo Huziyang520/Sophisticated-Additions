@@ -3,6 +3,7 @@ package com.huziyang.sophisticatedadditions;
 import com.huziyang.sophisticatedadditions.init.ModBlocks;
 import com.huziyang.sophisticatedadditions.init.ModDataComponents;
 import com.huziyang.sophisticatedadditions.init.ModItems;
+import com.huziyang.sophisticatedadditions.mobcatcher.MobCatcherReleasePayload;
 import com.huziyang.sophisticatedadditions.upgrades.ModUpgrades;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -20,6 +21,7 @@ public final class SophisticatedAdditions {
 		ModBlocks.registerHandlers();
 		ModItems.registerHandlers();
 		ModUpgrades.registerContainers();
+		MobCatcherReleasePayload.register();
 	}
 
 	public static Identifier id(String name) {

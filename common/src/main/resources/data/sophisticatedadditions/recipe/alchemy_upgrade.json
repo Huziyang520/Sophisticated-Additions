@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "B": "sophisticatedbackpacks:upgrade_base",
     "G": "minecraft:glass_bottle",
-    "B": "minecraft:leather",
-    "F": "minecraft:fermented_spider_eye"
+    "F": "minecraft:fermented_spider_eye",
+    "P": "minecraft:blaze_powder"
   },
   "pattern": [
     " G ",
-    "GBG",
-    " F "
+    "FBF",
+    " P "
   ],
   "result": {
     "count": 1,

@@ -4,8 +4,11 @@
   "package": "com.huziyang.sophisticatedadditions.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "InventoryHandlerMixin",
     "ServerPlayerGameModeAccessor",
+    "SlotAccessMenuInvoker",
     "StorageContainerMenuBaseMixin",
+    "StorageScreenBaseMixin",
     "ZombieVillagerAccessor"
   ],
   "client": []

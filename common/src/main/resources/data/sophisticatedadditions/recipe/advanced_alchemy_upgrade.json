@@ -2,15 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "T": "minecraft:ghast_tear",
-    "A": "minecraft:glistering_melon_slice",
     "B": "sophisticatedadditions:alchemy_upgrade",
-    "G": "minecraft:glowstone_dust"
+    "T": "minecraft:ghast_tear",
+    "G": "minecraft:glowstone_dust",
+    "A": "minecraft:glistering_melon_slice",
+    "N": "minecraft:nether_wart"
   },
   "pattern": [
-    " T ",
+    "TGT",
     "ABA",
-    " G "
+    " N "
   ],
   "result": {
     "count": 1,

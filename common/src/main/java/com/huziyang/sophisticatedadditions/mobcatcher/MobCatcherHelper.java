@@ -283,7 +283,7 @@ public final class MobCatcherHelper {
 		candidates.add(player.blockPosition());
 		candidates.add(player.blockPosition().above());
 		for (BlockPos pos : candidates) {
-			if (level.getBlockState(pos).blocksMotion()) {
+			if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) {
 				continue;
 			}
 			if (MobCatcherUpgradeWrapper.release(level, player, mob, Vec3.atBottomCenterOf(pos))) {

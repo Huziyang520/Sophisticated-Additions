@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:gold_block"
+    },
+    "P": {
+      "item": "sophisticatedadditions:stack_upgrade_starter_to_tier_1"
+    }
+  },
+  "pattern": [
+    "OOO",
+    "OPO",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "item": "sophisticatedadditions:stack_upgrade_starter_to_tier_2"
+  }
+}

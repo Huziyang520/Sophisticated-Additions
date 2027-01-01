@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Y": {
+      "item": "minecraft:diamond_block"
+    },
+    "P": {
+      "item": "sophisticatedadditions:stack_upgrade_tier_1_to_tier_2"
+    }
+  },
+  "pattern": [
+    "YYY",
+    "YPY",
+    "YYY"
+  ],
+  "result": {
+    "count": 1,
+    "item": "sophisticatedadditions:stack_upgrade_tier_1_to_tier_3"
+  }
+}

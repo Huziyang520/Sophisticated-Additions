@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "minecraft:netherite_block"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "KKK",
+    "KWK",
+    "KKK"
+  ],
+  "result": {
+    "count": 1,
+    "item": "sophisticatedadditions:stack_upgrade_tier_3_to_tier_4"
+  }
+}

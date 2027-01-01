@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sophisticatedadditions:alchemy_upgrade"
+    },
+    "T": {
+      "item": "minecraft:ghast_tear"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "A": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "N": {
+      "item": "minecraft:nether_wart"
+    }
+  },
+  "pattern": [
+    "TGT",
+    "ABA",
+    " N "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedadditions:advanced_alchemy_upgrade"
+  }
+}

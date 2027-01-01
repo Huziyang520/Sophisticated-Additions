@@ -372,11 +372,11 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 
 	private static final java.util.Map<Holder<MobEffect>, AlchemyCondition> EFFECT_CONDITIONS = java.util.Map.of(
 			MobEffects.WATER_BREATHING, AlchemyCondition.UNDER_WATER,
-			MobEffects.INSTANT_HEALTH, AlchemyCondition.HURT,
+			MobEffects.HEAL, AlchemyCondition.HURT,
 			MobEffects.REGENERATION, AlchemyCondition.HURT,
 			MobEffects.FIRE_RESISTANCE, AlchemyCondition.ON_FIRE,
-			MobEffects.SPEED, AlchemyCondition.SPRINTING,
-			MobEffects.HASTE, AlchemyCondition.MINING,
+			MobEffects.MOVEMENT_SPEED, AlchemyCondition.SPRINTING,
+			MobEffects.DIG_SPEED, AlchemyCondition.MINING,
 			MobEffects.SLOW_FALLING, AlchemyCondition.FALLING);
 
 	private static AlchemyCondition conditionForEffect(Holder<MobEffect> effect) {

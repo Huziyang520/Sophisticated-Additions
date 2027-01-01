@@ -18,7 +18,7 @@ public class SophisticatedAdditionsFabric implements ModInitializer {
 	public void onInitialize() {
 		NeoForgeConfigRegistry.INSTANCE.register(SophisticatedAdditions.MOD_ID, ModConfig.Type.SERVER, Config.SPEC);
 		SophisticatedAdditions.initializeCommon();
-		Registry.register(Registries.CREATIVE_MODE_TAB, SophisticatedAdditions.id("main"), FabricItemGroup.builder()
+		Registry.register(net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB, SophisticatedAdditions.id("main"), FabricItemGroup.builder()
 				.icon(() -> new ItemStack(ModItems.ALCHEMY_UPGRADE.get()))
 				.title(Component.translatable("itemGroup.sophisticatedadditions"))
 				.displayItems((params, output) -> ModItems.creativeTabItems().forEach(item -> output.accept(new ItemStack(item))))

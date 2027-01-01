@@ -270,9 +270,11 @@ public final class MobCatcherHelper {
 		if (entity.isPassenger() || entity.isVehicle()) {
 			return "passengers_blocked";
 		}
-		if (entity instanceof OwnableEntity ownable && ownable.getOwnerReference() != null
-				&& !ownable.getOwnerReference().getUUID().equals(player.getUUID())) {
-			return "not_owner";
+		if (entity instanceof OwnableEntity ownable) {
+			UUID owner = ownable.getOwnerUUID();
+			if (owner != null && !owner.equals(player.getUUID())) {
+				return "not_owner";
+			}
 		}
 		if (Config.MOB_CATCHER_DISALLOW_INVENTORY_ENTITIES.get() && entity instanceof Container) {
 			return "inventory_blocked";

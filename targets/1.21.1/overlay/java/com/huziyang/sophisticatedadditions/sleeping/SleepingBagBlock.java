@@ -66,7 +66,7 @@ public class SleepingBagBlock extends BedBlock {
 			return InteractionResult.SUCCESS;
 		}
 		player.startSleepInBed(headPos).ifLeft(problem -> {
-			Component failure = problem.message();
+			Component failure = problem.getMessage();
 			if (failure != null) {
 				player.displayClientMessage(failure, true);
 			}

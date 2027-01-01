@@ -188,7 +188,7 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 			return false;
 		}
 		living.load(mob.entityTag());
-		living.snapTo(position.x, position.y, position.z, player.getYRot(), 0.0F);
+		living.moveTo(position.x, position.y, position.z, player.getYRot(), 0.0F);
 		living.setDeltaMovement(Vec3.ZERO);
 		if (!level.noCollision(living)) {
 			living.discard();

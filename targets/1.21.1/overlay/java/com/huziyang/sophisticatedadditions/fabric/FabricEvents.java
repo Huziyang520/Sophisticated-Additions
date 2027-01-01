@@ -27,7 +27,7 @@ public final class FabricEvents {
 	public static void register() {
 		UseEntityCallback.EVENT.register(FabricEvents::onUseEntity);
 		UseBlockCallback.EVENT.register(FabricEvents::onUseBlock);
-		ServerTickEvents.END_LEVEL_TICK.register(MobCatcherHelper::tickCaptureAnimations);
+		ServerTickEvents.END_WORLD_TICK.register(MobCatcherHelper::tickCaptureAnimations);
 	}
 
 	private static InteractionResult onUseEntity(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {

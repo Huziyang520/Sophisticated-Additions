@@ -30,19 +30,32 @@ public record CapturedMob(UUID id, ResourceLocation entityType, CompoundTag enti
 
 	public static final Codec<List<CapturedMob>> LIST_CODEC = Codec.list(CODEC);
 
-	public static final StreamCodec<RegistryFriendlyByteBuf, CapturedMob> STREAM_CODEC = StreamCodec.composite(
-			UUIDUtil.STREAM_CODEC, CapturedMob::id,
-			ResourceLocation.STREAM_CODEC, CapturedMob::entityType,
-			ByteBufCodecs.COMPOUND_TAG, CapturedMob::entityTag,
-			ByteBufCodecs.VAR_INT, CapturedMob::slot,
-			ByteBufCodecs.VAR_INT, CapturedMob::width,
-			ByteBufCodecs.VAR_INT, CapturedMob::height,
-			ByteBufCodecs.VAR_INT, CapturedMob::cost,
-			ByteBufCodecs.BOOL, CapturedMob::hostile,
-			ByteBufCodecs.STRING_UTF8, CapturedMob::name,
-			ByteBufCodecs.VAR_INT, CapturedMob::currentHealth,
-			ByteBufCodecs.VAR_INT, CapturedMob::maxHealth,
-			CapturedMob::new);
+	public static final StreamCodec<RegistryFriendlyByteBuf, CapturedMob> STREAM_CODEC = StreamCodec.of(
+			(buf, mob) -> {
+				UUIDUtil.STREAM_CODEC.encode(buf, mob.id());
+				ResourceLocation.STREAM_CODEC.encode(buf, mob.entityType());
+				ByteBufCodecs.COMPOUND_TAG.encode(buf, mob.entityTag());
+				ByteBufCodecs.VAR_INT.encode(buf, mob.slot());
+				ByteBufCodecs.VAR_INT.encode(buf, mob.width());
+				ByteBufCodecs.VAR_INT.encode(buf, mob.height());
+				ByteBufCodecs.VAR_INT.encode(buf, mob.cost());
+				ByteBufCodecs.BOOL.encode(buf, mob.hostile());
+				ByteBufCodecs.STRING_UTF8.encode(buf, mob.name());
+				ByteBufCodecs.VAR_INT.encode(buf, mob.currentHealth());
+				ByteBufCodecs.VAR_INT.encode(buf, mob.maxHealth());
+			},
+			buf -> new CapturedMob(
+					UUIDUtil.STREAM_CODEC.decode(buf),
+					ResourceLocation.STREAM_CODEC.decode(buf),
+					ByteBufCodecs.COMPOUND_TAG.decode(buf),
+					ByteBufCodecs.VAR_INT.decode(buf),
+					ByteBufCodecs.VAR_INT.decode(buf),
+					ByteBufCodecs.VAR_INT.decode(buf),
+					ByteBufCodecs.VAR_INT.decode(buf),
+					ByteBufCodecs.BOOL.decode(buf),
+					ByteBufCodecs.STRING_UTF8.decode(buf),
+					ByteBufCodecs.VAR_INT.decode(buf),
+					ByteBufCodecs.VAR_INT.decode(buf)));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, List<CapturedMob>> LIST_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs.list());
 

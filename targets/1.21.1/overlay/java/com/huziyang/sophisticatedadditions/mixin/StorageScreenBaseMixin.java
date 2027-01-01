@@ -161,16 +161,18 @@ public abstract class StorageScreenBaseMixin {
 			return null;
 		}
 		living.setId(nextPreviewId--);
-		living.snapTo(0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
+		living.moveTo(0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
 		PREVIEW_CACHE.put(mob.id(), new PreviewCache(tagHash, level, living));
 		return living;
 	}
 
 	private static ItemStack getMobIcon(CapturedMob mob) {
-		return BuiltInRegistries.ENTITY_TYPE.getOptional(mob.entityType())
-				.flatMap(SpawnEggItem::byId)
-				.map(holder -> new ItemStack(holder.value()))
-				.orElse(ItemStack.EMPTY);
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(mob.entityType()).orElse(null);
+		if (type == null) {
+			return ItemStack.EMPTY;
+		}
+		SpawnEggItem egg = SpawnEggItem.byId(type);
+		return egg == null ? ItemStack.EMPTY : new ItemStack(egg);
 	}
 
 	private static String trimToWidth(Font font, String text, int maxWidth) {

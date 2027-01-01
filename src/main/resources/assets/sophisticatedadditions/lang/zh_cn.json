@@ -131,5 +131,6 @@
   "sophisticatedadditions.configuration.scanRange": "检测范围（格）",
   "sophisticatedadditions.configuration.scanRange.tooltip": "背包未穿戴时搜索附近实体的范围。",
   "sophisticatedadditions.configuration.hurtDefaultThreshold": "受伤触发默认阈值",
-  "sophisticatedadditions.configuration.hurtDefaultThreshold.tooltip": "“受伤时”条件的默认生命值比例阈值。"
+  "sophisticatedadditions.configuration.hurtDefaultThreshold.tooltip": "“受伤时”条件的默认生命值比例阈值。",
+  "sophisticatedadditions.modmenu.feedback": "备用反馈"
 }

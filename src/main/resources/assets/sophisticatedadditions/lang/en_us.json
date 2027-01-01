@@ -131,5 +131,6 @@
   "sophisticatedadditions.configuration.scanRange": "Scan Range (Blocks)",
   "sophisticatedadditions.configuration.scanRange.tooltip": "Range in blocks to look for nearby entities when the upgrade is not worn.",
   "sophisticatedadditions.configuration.hurtDefaultThreshold": "Default Hurt Threshold",
-  "sophisticatedadditions.configuration.hurtDefaultThreshold.tooltip": "Default health ratio threshold for the HURT condition."
+  "sophisticatedadditions.configuration.hurtDefaultThreshold.tooltip": "Default health ratio threshold for the HURT condition.",
+  "sophisticatedadditions.modmenu.feedback": "Backup feedback"
 }

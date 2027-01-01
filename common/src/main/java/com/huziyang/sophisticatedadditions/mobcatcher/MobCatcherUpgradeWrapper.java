@@ -192,15 +192,20 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 	}
 
 	public static boolean release(ServerLevel level, Player player, CapturedMob mob, Vec3 position) {
-		Entity loaded = EntityType.loadEntityRecursive(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), mob.entityTag()),
-				level, EntitySpawnReason.EVENT, entity -> {
-					entity.snapTo(position.x, position.y, position.z, player.getYRot(), 0.0F);
-					entity.setDeltaMovement(Vec3.ZERO);
-					return entity;
-				});
-		if (!(loaded instanceof LivingEntity living)) {
+		EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(mob.entityType()).orElse(null);
+		if (type == null) {
 			return false;
 		}
+		Entity entity = type.create(level, EntitySpawnReason.LOAD);
+		if (!(entity instanceof LivingEntity living)) {
+			if (entity != null) {
+				entity.discard();
+			}
+			return false;
+		}
+		living.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), mob.entityTag()));
+		living.snapTo(position.x, position.y, position.z, player.getYRot(), 0.0F);
+		living.setDeltaMovement(Vec3.ZERO);
 		if (!level.noCollision(living)) {
 			living.discard();
 			return false;

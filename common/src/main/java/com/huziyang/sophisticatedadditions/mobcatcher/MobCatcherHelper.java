@@ -216,29 +216,6 @@ public final class MobCatcherHelper {
 		return entity instanceof Enemy || entity.getType().getCategory() == MobCategory.MONSTER;
 	}
 
-	public static boolean tryRelease(Player player, Vec3 position) {
-		if (!(player.level() instanceof ServerLevel level)) {
-			return false;
-		}
-		for (MobCatcherUpgradeWrapper catcher : PlayerStorages.upgrades(player, MobCatcherUpgradeWrapper.class)) {
-			List<CapturedMob> captured = catcher.getCapturedMobs();
-			if (captured.isEmpty()) {
-				continue;
-			}
-			CapturedMob mob = captured.get(captured.size() - 1);
-			if (MobCatcherUpgradeWrapper.release(level, player, mob, position)) {
-				catcher.removeCaptured(mob.id());
-				refreshSlotAccess(player);
-				player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_released"));
-				playSound(player, SoundEvents.ITEM_PICKUP, 0.7F, 1.2F);
-			} else {
-				player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_release_failed"));
-			}
-			return true;
-		}
-		return false;
-	}
-
 	public static void releaseFromMenu(ServerPlayer player, UUID mobId) {
 		if (!(player.containerMenu instanceof StorageContainerMenuBase<?> menu)) {
 			return;
@@ -282,14 +259,17 @@ public final class MobCatcherHelper {
 			candidates.add(hit.getBlockPos().relative(hit.getDirection()));
 		}
 		BlockPos front = BlockPos.containing(player.getX() + look.x * 2.0D, player.getY(), player.getZ() + look.z * 2.0D);
+		BlockPos center = player.blockPosition();
 		candidates.add(front);
 		candidates.add(front.above());
-		candidates.add(player.blockPosition());
-		candidates.add(player.blockPosition().above());
+		candidates.add(center);
+		candidates.add(center.above());
+		for (var direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+			BlockPos side = center.relative(direction);
+			candidates.add(side);
+			candidates.add(side.above());
+		}
 		for (BlockPos pos : candidates) {
-			if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) {
-				continue;
-			}
 			if (MobCatcherUpgradeWrapper.release(level, player, mob, Vec3.atBottomCenterOf(pos))) {
 				return true;
 			}

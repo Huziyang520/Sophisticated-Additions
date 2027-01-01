@@ -19,7 +19,7 @@ public class AlchemyUpgradeContainer extends UpgradeContainerBase<AlchemyUpgrade
 	public AlchemyUpgradeContainer(Player player, int containerId, AlchemyUpgradeWrapper wrapper, UpgradeContainerType<AlchemyUpgradeWrapper, AlchemyUpgradeContainer> type) {
 		super(player, containerId, wrapper, type);
 		for (int i = 0; i < wrapper.getFilterHandler().getSlotCount(); i++) {
-			slots.add(new FilterSlotItemHandler(() -> upgradeWrapper.getFilterHandler(), i, 0, 0) {
+			slots.add(new FilterSlotItemHandler(() -> upgradeWrapper.getFilterHandler(), i, -100, -100) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return stack.isEmpty() || upgradeWrapper.isValidAlchemyItem(stack);

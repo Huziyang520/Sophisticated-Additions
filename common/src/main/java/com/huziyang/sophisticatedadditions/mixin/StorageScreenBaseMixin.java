@@ -7,12 +7,20 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.StorageScreenBase;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
 import net.p3pp3rf1y.sophisticatedcore.common.gui.StorageContainerMenuBase;
@@ -22,11 +30,22 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
 @Mixin(StorageScreenBase.class)
 public abstract class StorageScreenBaseMixin {
+	private static final Map<UUID, PreviewCache> PREVIEW_CACHE = new HashMap<>();
+	private static int nextPreviewId = -100000;
+
+	private record PreviewCache(int tagHash, Level level, LivingEntity entity) {
+	}
+
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void sophisticatedAdditions$releaseCapturedMob(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
 		if (!event.isLeftMouse()) {
@@ -52,10 +71,14 @@ public abstract class StorageScreenBaseMixin {
 		StorageContainerMenuBase<?> menu = screen.getMenu();
 		List<CapturedMob> mobs = MobCatcherHelper.getCapturedMobs(menu.getStorageWrapper());
 		if (mobs.isEmpty()) {
+			clearPreviewCache(Set.of());
 			return;
 		}
 		Font font = Minecraft.getInstance().font;
+		Level level = Minecraft.getInstance().level;
+		Set<UUID> activeIds = new HashSet<>();
 		for (CapturedMob mob : mobs) {
+			activeIds.add(mob.id());
 			if (mob.slot() < 0 || mob.slot() >= menu.getNumberOfStorageInventorySlots()) {
 				continue;
 			}
@@ -68,6 +91,14 @@ public abstract class StorageScreenBaseMixin {
 			int width = Math.max(16, mob.width() * 18 - 2);
 			int height = Math.max(16, mob.height() * 18 - 2);
 			graphics.fill(x, y, x + width, y + height, 0xB02B2B2B);
+			LivingEntity preview = level == null ? null : getPreviewEntity(mob, level);
+			if (preview != null) {
+				float entityHeight = Math.max(preview.getBbHeight(), 0.4F);
+				float scale = 30.0F * (height / 70.0F) * (1.8F / entityHeight);
+				scale = Math.max(4.0F, Math.min(scale, 80.0F));
+				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, x, y, x + width, y + height, scale, 0.0625F, preview);
+				continue;
+			}
 			ItemStack icon = getMobIcon(mob);
 			if (!icon.isEmpty()) {
 				graphics.item(icon, x + (width - 16) / 2, y + (height - 16) / 2);
@@ -76,6 +107,50 @@ public abstract class StorageScreenBaseMixin {
 				graphics.text(font, label, x + Math.max(0, (width - font.width(label)) / 2), y + Math.max(0, (height - 8) / 2), 0xFFFFFF, true);
 			}
 		}
+		clearPreviewCache(activeIds);
+	}
+
+	private static void clearPreviewCache(Set<UUID> activeIds) {
+		PREVIEW_CACHE.entrySet().removeIf(entry -> {
+			if (activeIds.contains(entry.getKey())) {
+				return false;
+			}
+			entry.getValue().entity().discard();
+			return true;
+		});
+	}
+
+	private static LivingEntity getPreviewEntity(CapturedMob mob, Level level) {
+		int tagHash = mob.entityTag().hashCode();
+		PreviewCache cached = PREVIEW_CACHE.get(mob.id());
+		if (cached != null && cached.level() == level && cached.tagHash() == tagHash) {
+			return cached.entity();
+		}
+		if (cached != null) {
+			cached.entity().discard();
+			PREVIEW_CACHE.remove(mob.id());
+		}
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(mob.entityType()).orElse(null);
+		if (type == null) {
+			return null;
+		}
+		Entity created = type.create(level, EntitySpawnReason.LOAD);
+		if (!(created instanceof LivingEntity living)) {
+			if (created != null) {
+				created.discard();
+			}
+			return null;
+		}
+		try {
+			living.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), mob.entityTag()));
+		} catch (RuntimeException ignored) {
+			living.discard();
+			return null;
+		}
+		living.setId(nextPreviewId--);
+		living.snapTo(0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
+		PREVIEW_CACHE.put(mob.id(), new PreviewCache(tagHash, level, living));
+		return living;
 	}
 
 	@Inject(method = "extractRenderState", at = @At("TAIL"))

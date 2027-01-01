@@ -179,25 +179,16 @@ public final class MobCatcherHelper {
 			return fail(player, error);
 		}
 		boolean hostile = isHostile(entity);
-		int[] footprint = MobCatcherUpgradeWrapper.getFootprint(entity);
-		int cost = footprint[0] * footprint[1];
+		int cost = MobCatcherUpgradeWrapper.getSlotCost(entity, hostile);
 		boolean boss = entity instanceof EnderDragon || entity instanceof WitherBoss;
 		int maxSlotCost = catcher.getMaxSlotCost();
 		if (boss && player.isCreative() && Config.MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE.get() && cost > maxSlotCost) {
-			double scale = Math.sqrt(maxSlotCost / (double) cost);
-			footprint = new int[]{Math.max(1, (int) Math.floor(footprint[0] * scale)), Math.max(1, (int) Math.floor(footprint[1] * scale))};
-			while ((long) footprint[0] * footprint[1] > maxSlotCost) {
-				if (footprint[0] >= footprint[1]) {
-					footprint[0]--;
-				} else {
-					footprint[1]--;
-				}
-			}
-			cost = footprint[0] * footprint[1];
+			cost = maxSlotCost;
 		}
 		if (cost > maxSlotCost) {
 			return fail(player, "too_large");
 		}
+		int[] footprint = MobCatcherUpgradeWrapper.getFootprint(entity, cost);
 		int slot = catcher.findFreeSlot(footprint[0], footprint[1]);
 		if (slot < 0) {
 			player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_no_space"));

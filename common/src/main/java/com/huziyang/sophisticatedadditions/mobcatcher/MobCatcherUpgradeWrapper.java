@@ -150,27 +150,37 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 		return true;
 	}
 
-	public static int getSlotCost(LivingEntity entity) {
+	public static int getSlotCost(LivingEntity entity, boolean hostile) {
 		double width = Math.max(0.25D, entity.getBbWidth());
 		double height = Math.max(0.25D, entity.getBbHeight());
-		double cost = 1.0D + width * height * Config.MOB_CATCHER_SIZE_COST_FACTOR.getAsDouble();
-		return Math.max(1, (int) Math.ceil(cost));
+		double maxHealth = Math.max(1.0D, Math.max(entity.getMaxHealth(), entity.getHealth()));
+		double rawCost = 1.0D + width * height * Config.MOB_CATCHER_SIZE_COST_FACTOR.getAsDouble()
+				+ maxHealth / Config.MOB_CATCHER_HEALTH_COST_DIVISOR.getAsDouble();
+		if (hostile) {
+			rawCost *= Config.MOB_CATCHER_HOSTILE_COST_MULTIPLIER.getAsDouble();
+		}
+		return Math.max(1, (int) Math.ceil(rawCost));
 	}
 
-	public static int[] getFootprint(LivingEntity entity) {
-		int area = getSlotCost(entity);
-		double targetAspect = Math.max(0.25D, Math.min(4.0D, entity.getBbWidth() / Math.max(0.25D, entity.getBbHeight())));
+	public static int[] getFootprint(LivingEntity entity, int slotCost) {
+		int maxColumns = 12;
+		int maxRows = 10;
+		int maxWidth = Math.max(1, Math.min(maxColumns, slotCost));
+		double targetAspect = Math.max(0.5D, Math.min(2.0D, entity.getBbWidth() / Math.max(0.25D, entity.getBbHeight())));
 		int bestWidth = 1;
-		int bestHeight = area;
+		int bestHeight = Math.max(1, Math.min(maxRows, slotCost));
 		double bestError = Double.MAX_VALUE;
 		int bestArea = Integer.MAX_VALUE;
-		for (int width = 1; width <= area; width++) {
-			int height = (area + width - 1) / width;
+		for (int width = 1; width <= maxWidth; width++) {
+			int height = (slotCost + width - 1) / width;
+			if (height > maxRows) {
+				continue;
+			}
 			double aspectError = Math.abs(Math.log(((double) width / height) / targetAspect));
-			int footprintArea = width * height;
-			if (aspectError < bestError - 1.0E-6D || (Math.abs(aspectError - bestError) <= 1.0E-6D && footprintArea < bestArea)) {
+			int area = width * height;
+			if (aspectError < bestError - 1.0E-6D || (Math.abs(aspectError - bestError) <= 1.0E-6D && area < bestArea)) {
 				bestError = aspectError;
-				bestArea = footprintArea;
+				bestArea = area;
 				bestWidth = width;
 				bestHeight = height;
 			}

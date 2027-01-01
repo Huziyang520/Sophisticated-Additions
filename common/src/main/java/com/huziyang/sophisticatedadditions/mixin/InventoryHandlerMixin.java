@@ -22,4 +22,11 @@ public abstract class InventoryHandlerMixin {
 			cir.setReturnValue(false);
 		}
 	}
+
+	@Inject(method = "isSlotAccessible(I)Z", at = @At("HEAD"), cancellable = true)
+	private void sophisticatedAdditions$skipCapturedMobSlotsDuringSort(int slot, CallbackInfoReturnable<Boolean> cir) {
+		if (MobCatcherHelper.shouldSkipSlotDuringSort(slot)) {
+			cir.setReturnValue(false);
+		}
+	}
 }

@@ -19,7 +19,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.equine.AbstractChestedHorse;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -39,6 +42,9 @@ import net.p3pp3rf1y.sophisticatedcore.upgrades.UpgradeHandler;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -47,6 +53,13 @@ public final class MobCatcherHelper {
 	private static final TagKey<EntityType<?>> CAPTURING_NOT_SUPPORTED = TagKey.create(Registries.ENTITY_TYPE,
 			Identifier.fromNamespaceAndPath("c", "capturing_not_supported"));
 	private static final ThreadLocal<Boolean> QUERYING_SLOTS = ThreadLocal.withInitial(() -> Boolean.FALSE);
+	private static final ThreadLocal<Set<Integer>> SORT_SKIPPED_SLOTS = new ThreadLocal<>();
+	private static final Map<ServerLevel, List<CaptureAnimation>> CAPTURE_ANIMATIONS = new IdentityHashMap<>();
+	private static final Set<UUID> ANIMATING_ENTITIES = new HashSet<>();
+	private static final int CAPTURE_ANIMATION_TICKS = 10;
+
+	private record CaptureAnimation(LivingEntity entity, long startTime, double initialScale) {
+	}
 
 	private MobCatcherHelper() {
 	}
@@ -82,6 +95,25 @@ public final class MobCatcherHelper {
 			}
 		}
 		return slots;
+	}
+
+	public static void beginSortSkippingOccupiedSlots(IStorageWrapper storage) {
+		if (storage == null) {
+			return;
+		}
+		Set<Integer> occupiedSlots = getOccupiedSlots(storage);
+		if (!occupiedSlots.isEmpty()) {
+			SORT_SKIPPED_SLOTS.set(Set.copyOf(occupiedSlots));
+		}
+	}
+
+	public static void endSortSkippingOccupiedSlots() {
+		SORT_SKIPPED_SLOTS.remove();
+	}
+
+	public static boolean shouldSkipSlotDuringSort(int slot) {
+		Set<Integer> skippedSlots = SORT_SKIPPED_SLOTS.get();
+		return skippedSlots != null && skippedSlots.contains(slot);
 	}
 
 	public static boolean isSlotOccupiedByMob(IStorageWrapper storage, int slotIndex) {
@@ -150,6 +182,10 @@ public final class MobCatcherHelper {
 		}
 		boolean hostile = isHostile(entity);
 		int cost = MobCatcherUpgradeWrapper.getSlotCost(entity, hostile);
+		boolean boss = entity instanceof EnderDragon || entity instanceof WitherBoss;
+		if (boss && player.isCreative() && Config.MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE.get()) {
+			cost = Math.min(cost, catcher.getMaxSlotCost());
+		}
 		if (cost > catcher.getMaxSlotCost()) {
 			return fail(player, "too_large");
 		}
@@ -169,11 +205,58 @@ public final class MobCatcherHelper {
 				slot, footprint[0], footprint[1], cost, hostile, name,
 				(int) Math.ceil(entity.getHealth()), (int) Math.ceil(entity.getMaxHealth()));
 		catcher.addCaptured(capturedMob);
-		entity.discard();
+		startCaptureAnimation(level, entity);
 		playSound(player, SoundEvents.ITEM_PICKUP, 0.7F, 1.2F);
 		refreshSlotAccess(player);
 		player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_captured", name));
 		return InteractionResult.CONSUME;
+	}
+
+	private static void startCaptureAnimation(ServerLevel level, LivingEntity entity) {
+		ANIMATING_ENTITIES.add(entity.getUUID());
+		entity.setNoGravity(true);
+		entity.setDeltaMovement(Vec3.ZERO);
+		entity.setPermanentlyInvulnerable(true);
+		if (entity instanceof Mob mob) {
+			mob.setNoAi(true);
+		}
+		AttributeInstance scale = entity.getAttribute(Attributes.SCALE);
+		double initialScale = scale == null ? 1.0D : scale.getValue();
+		CAPTURE_ANIMATIONS.computeIfAbsent(level, key -> new ArrayList<>()).add(new CaptureAnimation(entity, level.getGameTime(), initialScale));
+	}
+
+	public static void tickCaptureAnimations(ServerLevel level) {
+		List<CaptureAnimation> animations = CAPTURE_ANIMATIONS.get(level);
+		if (animations == null || animations.isEmpty()) {
+			CAPTURE_ANIMATIONS.remove(level);
+			return;
+		}
+		long gameTime = level.getGameTime();
+		Iterator<CaptureAnimation> iterator = animations.iterator();
+		while (iterator.hasNext()) {
+			CaptureAnimation animation = iterator.next();
+			LivingEntity entity = animation.entity();
+			if (entity.isRemoved()) {
+				ANIMATING_ENTITIES.remove(entity.getUUID());
+				iterator.remove();
+				continue;
+			}
+			float progress = Math.min(1.0F, (gameTime - animation.startTime() + 1) / (float) CAPTURE_ANIMATION_TICKS);
+			if (progress >= 1.0F) {
+				ANIMATING_ENTITIES.remove(entity.getUUID());
+				entity.discard();
+				iterator.remove();
+				continue;
+			}
+			AttributeInstance scale = entity.getAttribute(Attributes.SCALE);
+			if (scale != null) {
+				scale.setBaseValue(animation.initialScale() * (1.0D - progress));
+			}
+			entity.setDeltaMovement(Vec3.ZERO);
+		}
+		if (animations.isEmpty()) {
+			CAPTURE_ANIMATIONS.remove(level);
+		}
 	}
 
 	private static String getDisplayName(LivingEntity entity) {
@@ -183,6 +266,9 @@ public final class MobCatcherHelper {
 	private static String eligibilityError(ServerPlayer player, LivingEntity entity, boolean advanced) {
 		if (entity instanceof Player) {
 			return "players_blocked";
+		}
+		if (ANIMATING_ENTITIES.contains(entity.getUUID())) {
+			return "invalid_entity";
 		}
 		if (entity instanceof EnderDragon || entity instanceof WitherBoss) {
 			boolean creativeAllowed = player.isCreative() && Config.MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE.get();

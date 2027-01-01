@@ -3,6 +3,7 @@ package com.huziyang.sophisticatedadditions.fabric;
 import com.huziyang.sophisticatedadditions.init.ModBlocks;
 import com.huziyang.sophisticatedadditions.mobcatcher.MobCatcherHelper;
 import com.huziyang.sophisticatedadditions.sleeping.SleepingUpgradeHelper;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -25,9 +27,13 @@ public final class FabricEvents {
 	public static void register() {
 		UseEntityCallback.EVENT.register(FabricEvents::onUseEntity);
 		UseBlockCallback.EVENT.register(FabricEvents::onUseBlock);
+		ServerTickEvents.END_LEVEL_TICK.register(MobCatcherHelper::tickCaptureAnimations);
 	}
 
 	private static InteractionResult onUseEntity(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
+		if (entity instanceof EnderDragonPart part) {
+			entity = part.parentMob;
+		}
 		if (!(entity instanceof LivingEntity living)) {
 			return InteractionResult.PASS;
 		}

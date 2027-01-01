@@ -90,13 +90,15 @@ public abstract class StorageScreenBaseMixin {
 			}
 			int width = Math.max(16, mob.width() * 18 - 2);
 			int height = Math.max(16, mob.height() * 18 - 2);
-			graphics.fill(x, y, x + width, y + height, 0xB02B2B2B);
+			graphics.fill(x, y, x + width, y + height, 0xFF2B2B2B);
 			LivingEntity preview = level == null ? null : getPreviewEntity(mob, level);
 			if (preview != null) {
 				float entityHeight = Math.max(preview.getBbHeight(), 0.4F);
 				float scale = 30.0F * (height / 70.0F) * (1.8F / entityHeight);
 				scale = Math.max(4.0F, Math.min(scale, 80.0F));
-				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, x, y, x + width, y + height, scale, 0.0625F, preview);
+				int screenX = screen.getLeftX() + x;
+				int screenY = screen.getTopY() + y;
+				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, screenX, screenY, screenX + width, screenY + height, scale, 0.0625F, preview);
 				continue;
 			}
 			ItemStack icon = getMobIcon(mob);

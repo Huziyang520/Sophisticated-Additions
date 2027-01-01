@@ -149,40 +149,15 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 		return true;
 	}
 
-	public static int getSlotCost(LivingEntity entity, boolean hostile) {
-		double width = Math.max(0.25D, entity.getBbWidth());
-		double height = Math.max(0.25D, entity.getBbHeight());
-		double maxHealth = Math.max(1.0D, Math.max(entity.getMaxHealth(), entity.getHealth()));
-		double rawCost = 1.0D + width * height * Config.MOB_CATCHER_SIZE_COST_FACTOR.getAsDouble()
-				+ maxHealth / Config.MOB_CATCHER_HEALTH_COST_DIVISOR.getAsDouble();
-		if (hostile) {
-			rawCost *= Config.MOB_CATCHER_HOSTILE_COST_MULTIPLIER.getAsDouble();
-		}
-		return Math.max(1, (int) Math.ceil(rawCost));
+	public static int getSlotCost(LivingEntity entity) {
+		int[] footprint = getFootprint(entity);
+		return footprint[0] * footprint[1];
 	}
 
-	public static int[] getFootprint(LivingEntity entity, int slotCost, int columns, int rows) {
-		int maxWidth = Math.max(1, Math.min(columns, slotCost));
-		double targetAspect = Math.max(0.25D, entity.getBbWidth()) / Math.max(0.25D, entity.getBbHeight());
-		int bestWidth = 1;
-		int bestHeight = Math.max(1, Math.min(rows, slotCost));
-		double bestError = Double.MAX_VALUE;
-		int bestArea = Integer.MAX_VALUE;
-		for (int width = 1; width <= maxWidth; width++) {
-			int height = (slotCost + width - 1) / width;
-			if (height > rows) {
-				continue;
-			}
-			double aspectError = Math.abs(Math.log(((double) width / height) / targetAspect));
-			int area = width * height;
-			if (aspectError < bestError - 1.0E-6D || (Math.abs(aspectError - bestError) <= 1.0E-6D && area < bestArea)) {
-				bestError = aspectError;
-				bestArea = area;
-				bestWidth = width;
-				bestHeight = height;
-			}
-		}
-		return new int[]{bestWidth, bestHeight};
+	public static int[] getFootprint(LivingEntity entity) {
+		int width = Math.max(1, (int) Math.ceil(entity.getBbWidth()));
+		int height = Math.max(1, (int) Math.ceil(entity.getBbHeight()));
+		return new int[]{width, height};
 	}
 
 	public static CompoundTag saveEntity(LivingEntity entity, ServerLevel level) {

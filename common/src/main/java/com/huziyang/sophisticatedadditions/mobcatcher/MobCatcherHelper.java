@@ -21,8 +21,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.equine.AbstractChestedHorse;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -58,7 +56,7 @@ public final class MobCatcherHelper {
 	private static final Set<UUID> ANIMATING_ENTITIES = new HashSet<>();
 	private static final int CAPTURE_ANIMATION_TICKS = 10;
 
-	private record CaptureAnimation(LivingEntity entity, long startTime, double initialScale) {
+	private record CaptureAnimation(LivingEntity entity, long startTime) {
 	}
 
 	private MobCatcherHelper() {
@@ -181,18 +179,25 @@ public final class MobCatcherHelper {
 			return fail(player, error);
 		}
 		boolean hostile = isHostile(entity);
-		int cost = MobCatcherUpgradeWrapper.getSlotCost(entity, hostile);
+		int[] footprint = MobCatcherUpgradeWrapper.getFootprint(entity);
+		int cost = footprint[0] * footprint[1];
 		boolean boss = entity instanceof EnderDragon || entity instanceof WitherBoss;
-		if (boss && player.isCreative() && Config.MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE.get()) {
-			cost = Math.min(cost, catcher.getMaxSlotCost());
+		int maxSlotCost = catcher.getMaxSlotCost();
+		if (boss && player.isCreative() && Config.MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE.get() && cost > maxSlotCost) {
+			double scale = Math.sqrt(maxSlotCost / (double) cost);
+			footprint = new int[]{Math.max(1, (int) Math.floor(footprint[0] * scale)), Math.max(1, (int) Math.floor(footprint[1] * scale))};
+			while ((long) footprint[0] * footprint[1] > maxSlotCost) {
+				if (footprint[0] >= footprint[1]) {
+					footprint[0]--;
+				} else {
+					footprint[1]--;
+				}
+			}
+			cost = footprint[0] * footprint[1];
 		}
-		if (cost > catcher.getMaxSlotCost()) {
+		if (cost > maxSlotCost) {
 			return fail(player, "too_large");
 		}
-		int columns = MobCatcherUpgradeWrapper.getColumns(storage);
-		int total = storage.getInventoryHandler().getSlotCount();
-		int rows = (int) Math.ceil((double) total / columns);
-		int[] footprint = MobCatcherUpgradeWrapper.getFootprint(entity, cost, columns, rows);
 		int slot = catcher.findFreeSlot(footprint[0], footprint[1]);
 		if (slot < 0) {
 			player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_no_space"));
@@ -205,14 +210,14 @@ public final class MobCatcherHelper {
 				slot, footprint[0], footprint[1], cost, hostile, name,
 				(int) Math.ceil(entity.getHealth()), (int) Math.ceil(entity.getMaxHealth()));
 		catcher.addCaptured(capturedMob);
-		startCaptureAnimation(level, entity);
+		startCaptureAnimation(level, player, entity);
 		playSound(player, SoundEvents.ITEM_PICKUP, 0.7F, 1.2F);
 		refreshSlotAccess(player);
 		player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_captured", name));
 		return InteractionResult.CONSUME;
 	}
 
-	private static void startCaptureAnimation(ServerLevel level, LivingEntity entity) {
+	private static void startCaptureAnimation(ServerLevel level, ServerPlayer player, LivingEntity entity) {
 		ANIMATING_ENTITIES.add(entity.getUUID());
 		entity.setNoGravity(true);
 		entity.setDeltaMovement(Vec3.ZERO);
@@ -220,9 +225,8 @@ public final class MobCatcherHelper {
 		if (entity instanceof Mob mob) {
 			mob.setNoAi(true);
 		}
-		AttributeInstance scale = entity.getAttribute(Attributes.SCALE);
-		double initialScale = scale == null ? 1.0D : scale.getValue();
-		CAPTURE_ANIMATIONS.computeIfAbsent(level, key -> new ArrayList<>()).add(new CaptureAnimation(entity, level.getGameTime(), initialScale));
+		MobCatcherCapturePayload.send(player, entity.getId(), player.getId(), CAPTURE_ANIMATION_TICKS);
+		CAPTURE_ANIMATIONS.computeIfAbsent(level, key -> new ArrayList<>()).add(new CaptureAnimation(entity, level.getGameTime()));
 	}
 
 	public static void tickCaptureAnimations(ServerLevel level) {
@@ -241,16 +245,11 @@ public final class MobCatcherHelper {
 				iterator.remove();
 				continue;
 			}
-			float progress = Math.min(1.0F, (gameTime - animation.startTime() + 1) / (float) CAPTURE_ANIMATION_TICKS);
-			if (progress >= 1.0F) {
+			if (gameTime - animation.startTime() >= CAPTURE_ANIMATION_TICKS) {
 				ANIMATING_ENTITIES.remove(entity.getUUID());
 				entity.discard();
 				iterator.remove();
 				continue;
-			}
-			AttributeInstance scale = entity.getAttribute(Attributes.SCALE);
-			if (scale != null) {
-				scale.setBaseValue(animation.initialScale() * (1.0D - progress));
 			}
 			entity.setDeltaMovement(Vec3.ZERO);
 		}

@@ -6,9 +6,6 @@ public final class Config {
 	public static final ModConfigSpec SPEC;
 	public static final ModConfigSpec.IntValue MOB_CATCHER_BASIC_MAX_SLOT_COST;
 	public static final ModConfigSpec.IntValue MOB_CATCHER_ADVANCED_MAX_SLOT_COST;
-	public static final ModConfigSpec.DoubleValue MOB_CATCHER_HOSTILE_COST_MULTIPLIER;
-	public static final ModConfigSpec.DoubleValue MOB_CATCHER_SIZE_COST_FACTOR;
-	public static final ModConfigSpec.DoubleValue MOB_CATCHER_HEALTH_COST_DIVISOR;
 	public static final ModConfigSpec.BooleanValue MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE;
 	public static final ModConfigSpec.IntValue ALCHEMY_SCAN_INTERVAL_TICKS;
 	public static final ModConfigSpec.IntValue ALCHEMY_SCAN_RANGE;
@@ -24,15 +21,6 @@ public final class Config {
 		MOB_CATCHER_ADVANCED_MAX_SLOT_COST = builder
 				.comment("Maximum slot cost an Advanced Mob Catcher Upgrade can hold.")
 				.defineInRange("advancedMaxSlotCost", 72, 1, 2048);
-		MOB_CATCHER_HOSTILE_COST_MULTIPLIER = builder
-				.comment("Multiplier applied to the slot cost of hostile mobs.")
-				.defineInRange("hostileCostMultiplier", 1.5D, 0.1D, 10.0D);
-		MOB_CATCHER_SIZE_COST_FACTOR = builder
-				.comment("Weight of the mob's size when calculating its slot cost.")
-				.defineInRange("sizeCostFactor", 1.5D, 0.0D, 10.0D);
-		MOB_CATCHER_HEALTH_COST_DIVISOR = builder
-				.comment("Divisor applied to the mob's max health when calculating its slot cost.")
-				.defineInRange("healthCostDivisor", 12.0D, 1.0D, 100.0D);
 		MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE = builder
 				.comment("Whether bosses can be captured while in creative mode.")
 				.define("allowBossCaptureInCreative", true);

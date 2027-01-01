@@ -3,10 +3,14 @@ package com.huziyang.sophisticatedadditions.fabric;
 import com.huziyang.sophisticatedadditions.alchemy.AlchemyUpgradeContainer;
 import com.huziyang.sophisticatedadditions.alchemy.AlchemyUpgradeItem;
 import com.huziyang.sophisticatedadditions.client.AlchemyUpgradeTab;
+import com.huziyang.sophisticatedadditions.client.MobCatcherClientAnimations;
 import com.huziyang.sophisticatedadditions.client.SleepingUpgradeTab;
+import com.huziyang.sophisticatedadditions.mobcatcher.MobCatcherCapturePayload;
 import com.huziyang.sophisticatedadditions.sleeping.SleepingUpgradeContainer;
 import com.huziyang.sophisticatedadditions.upgrades.ModUpgrades;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.UpgradeGuiManager;
 
 public class SophisticatedAdditionsFabricClient implements ClientModInitializer {
@@ -20,5 +24,8 @@ public class SophisticatedAdditionsFabricClient implements ClientModInitializer 
 		UpgradeGuiManager.IUpgradeSettingsFactory<SleepingUpgradeContainer, SleepingUpgradeTab> sleepingFactory = (container, position, screen) ->
 				new SleepingUpgradeTab(container, position, screen);
 		UpgradeGuiManager.registerTab(ModUpgrades.SLEEPING_TYPE, sleepingFactory);
+		ClientPlayNetworking.registerGlobalReceiver(MobCatcherCapturePayload.TYPE, (payload, context) ->
+				Minecraft.getInstance().execute(() -> MobCatcherClientAnimations.start(
+						payload.entityId(), payload.targetEntityId(), payload.durationTicks())));
 	}
 }

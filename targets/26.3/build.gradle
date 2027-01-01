@@ -1,0 +1,158 @@
+plugins {
+    id 'idea'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+repositories {
+    mavenLocal()
+    maven { name = 'Aliyun Public'; url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+    maven {
+        name = "Fuzs Mod Resources"
+        url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
+group = mod_group_id
+version = "${project.minecraft_version}-${project.mod_version}"
+
+base {
+    archivesName = "${mod_id}"
+}
+
+ext.jarFileVersion = "${project.mod_version}-fabric-${project.minecraft_version_slug}"
+tasks.withType(Jar).configureEach {
+    archiveVersion = project.jarFileVersion
+}
+
+// The repository root owns the sources; this target only carries the 26.3 variants.
+def sharedDir = layout.buildDirectory.dir('shared')
+def overlaidJava = [
+        'java/com/huziyang/sophisticatedadditions/fabric/FabricModMenuIntegration.java',
+        'java/com/huziyang/sophisticatedadditions/fabric/SophisticatedAdditionsFabric.java',
+        'java/com/huziyang/sophisticatedadditions/client/AlchemyUpgradeTab.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/StorageScreenBaseMixin.java'
+]
+
+def syncShared = tasks.register('syncShared', Sync) {
+    from(file('../../src/main')) {
+        exclude overlaidJava
+    }
+    into(sharedDir)
+}
+tasks.named('compileJava') { dependsOn syncShared }
+tasks.named('processResources') { dependsOn syncShared }
+
+sourceSets {
+    main {
+        java.srcDirs = [sharedDir.get().dir('java').asFile, file('overlay/java')]
+        resources.srcDirs = [file('overlay/resources'), sharedDir.get().dir('resources').asFile]
+    }
+}
+
+loom {
+    runtimeOnlyLog4j = true
+
+    def overlayAw = file('overlay/resources/sophisticatedadditions.accesswidener')
+    accessWidenerPath = overlayAw.exists() ? overlayAw : null
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force "net.fabricmc:fabric-loader:$project.loader_version"
+        force "net.fabricmc.fabric-api:fabric-api:$project.fabric_version"
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:$project.minecraft_version")
+
+    implementation("net.fabricmc:fabric-loader:$project.loader_version")
+    implementation("net.fabricmc.fabric-api:fabric-api:$project.fabric_version")
+
+    implementation("javax.annotation:javax.annotation-api:1.3.2")
+    implementation("com.google.code.findbugs:jsr305:3.0.2")
+
+    implementation("sophisticatedcore:sophisticatedcore:$project.core_version")
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}")
+
+    compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 25
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from('../../LICENSE') {
+        include 'LICENSE'
+        into ''
+    }
+
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_name,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : project.jar.archiveVersion,
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : mod_authors,
+                'Built-On-Minecraft'    : minecraft_version
+        ])
+    }
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    def expandProps = [
+            'version'                       : mod_version,
+            'group'                         : project.group,
+            'minecraft_version'             : minecraft_version,
+            'minecraft_version_slug'        : minecraft_version_slug,
+            'minecraft_version_range'       : minecraft_version_range,
+            'minecraft_version_range_fabric': minecraft_version_range_fabric,
+            'fabric_version'                : fabric_version,
+            'fabric_loader_version'         : fabric_loader_version,
+            'core_version'                  : core_version,
+            'java_version'                  : java_version,
+            'mod_id'                        : mod_id,
+            'mod_name'                      : mod_name,
+            'mod_version'                   : mod_version,
+            'mod_authors'                   : mod_authors,
+            'mod_license'                   : mod_license,
+            'mod_description'               : mod_description,
+            'mod_logo_file'                 : mod_logo_file,
+            'mod_display_url'               : mod_display_url,
+            'mod_issue_tracker_url'         : mod_issue_tracker_url,
+            'mod_sources_url'               : mod_sources_url
+    ]
+    inputs.properties(expandProps)
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand expandProps
+    }
+}

@@ -2,6 +2,7 @@ package com.huziyang.sophisticatedadditions.sleeping;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -79,12 +81,23 @@ public class SleepingBagBlock extends BedBlock {
 			player.sendOverlayMessage(Component.translatable("block.minecraft.bed.occupied"));
 			return InteractionResult.SUCCESS_SERVER;
 		}
-		player.startSleepInBed(headPos).ifLeft(problem -> {
-			Component failure = problem.message();
-			if (failure != null) {
-				player.sendOverlayMessage(failure);
+		if (player instanceof ServerPlayer serverPlayer) {
+			ServerPlayer.RespawnConfig prevConfig = serverPlayer.getRespawnConfig();
+			serverPlayer.setRespawnPosition(new ServerPlayer.RespawnConfig(
+					LevelData.RespawnData.of(level.dimension(), headPos, player.getYRot(), player.getXRot()), false), false);
+			try {
+				serverPlayer.startSleepInBed(headPos).ifLeft(problem -> {
+					Component failure = problem.message();
+					if (failure != null) {
+						player.sendOverlayMessage(failure);
+					}
+				});
+			} finally {
+				serverPlayer.setRespawnPosition(prevConfig, false);
 			}
-		});
+		} else {
+			player.startSleepInBed(headPos);
+		}
 		return InteractionResult.SUCCESS_SERVER;
 	}
 

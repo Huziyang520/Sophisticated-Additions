@@ -2,6 +2,8 @@ package com.huziyang.sophisticatedadditions.sleeping;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -72,12 +74,25 @@ public class SleepingBagBlock extends BedBlock {
 			player.displayClientMessage(Component.translatable("block.minecraft.bed.occupied"), true);
 			return InteractionResult.SUCCESS;
 		}
-		player.startSleepInBed(headPos).ifLeft(problem -> {
-			Component failure = problem.getMessage();
-			if (failure != null) {
-				player.displayClientMessage(failure, true);
+		if (player instanceof ServerPlayer serverPlayer) {
+			ResourceKey<Level> prevDim = serverPlayer.getRespawnDimension();
+			BlockPos prevPos = serverPlayer.getRespawnPosition();
+			float prevAngle = serverPlayer.getRespawnAngle();
+			boolean prevForced = serverPlayer.isRespawnForced();
+			serverPlayer.setRespawnPosition(level.dimension(), headPos, player.getYRot(), prevForced, false);
+			try {
+				serverPlayer.startSleepInBed(headPos).ifLeft(problem -> {
+					Component failure = problem.getMessage();
+					if (failure != null) {
+						player.displayClientMessage(failure, true);
+					}
+				});
+			} finally {
+				serverPlayer.setRespawnPosition(prevDim, prevPos, prevAngle, prevForced, false);
 			}
-		});
+		} else {
+			player.startSleepInBed(headPos);
+		}
 		return InteractionResult.SUCCESS;
 	}
 }

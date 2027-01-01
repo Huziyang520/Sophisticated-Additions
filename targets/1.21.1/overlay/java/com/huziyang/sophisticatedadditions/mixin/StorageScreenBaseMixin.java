@@ -85,23 +85,23 @@ public abstract class StorageScreenBaseMixin {
 			}
 			int width = Math.max(16, mob.width() * 18 - 2);
 			int height = Math.max(16, mob.height() * 18 - 2);
-			graphics.fill(x, y, x + width, y + height, 0xFF2B2B2B);
+			int screenX = screen.getLeftX() + x;
+			int screenY = screen.getTopY() + y;
+			graphics.fill(screenX, screenY, screenX + width, screenY + height, 0xFF2B2B2B);
 			LivingEntity preview = level == null ? null : getPreviewEntity(mob, level);
 			if (preview != null) {
 				float entityHeight = Math.max(preview.getBbHeight(), 0.4F);
 				float scale = 30.0F * (height / 70.0F) * (1.8F / entityHeight);
 				scale = Math.max(4.0F, Math.min(scale, 80.0F));
-				int screenX = screen.getLeftX() + x;
-				int screenY = screen.getTopY() + y;
 				InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, screenX, screenY, screenX + width, screenY + height, (int) scale, 0.0625F, mouseX, mouseY, preview);
 				continue;
 			}
 			ItemStack icon = getMobIcon(mob);
 			if (!icon.isEmpty()) {
-				graphics.renderItem(icon, x + (width - 16) / 2, y + (height - 16) / 2);
+				graphics.renderItem(icon, screenX + (width - 16) / 2, screenY + (height - 16) / 2);
 			} else {
 				String label = trimToWidth(font, mob.name(), Math.max(8, width - 2));
-				graphics.drawString(font, label, x + Math.max(0, (width - font.width(label)) / 2), y + Math.max(0, (height - 8) / 2), 0xFFFFFF, true);
+				graphics.drawString(font, label, screenX + Math.max(0, (width - font.width(label)) / 2), screenY + Math.max(0, (height - 8) / 2), 0xFFFFFF, true);
 			}
 		}
 		clearPreviewCache(activeIds);

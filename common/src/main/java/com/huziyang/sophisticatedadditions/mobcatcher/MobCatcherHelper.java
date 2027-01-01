@@ -22,11 +22,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.animal.equine.AbstractChestedHorse;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -276,7 +274,7 @@ public final class MobCatcherHelper {
 				&& !ownable.getOwnerReference().getUUID().equals(player.getUUID())) {
 			return "not_owner";
 		}
-		if (entity instanceof Container || entity instanceof AbstractChestedHorse || entity instanceof AbstractVillager) {
+		if (Config.MOB_CATCHER_DISALLOW_INVENTORY_ENTITIES.get() && entity instanceof Container) {
 			return "inventory_blocked";
 		}
 		if (!entity.isAlive()) {

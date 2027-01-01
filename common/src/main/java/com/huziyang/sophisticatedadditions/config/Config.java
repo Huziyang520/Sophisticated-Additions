@@ -10,6 +10,7 @@ public final class Config {
 	public static final ModConfigSpec.DoubleValue MOB_CATCHER_SIZE_COST_FACTOR;
 	public static final ModConfigSpec.DoubleValue MOB_CATCHER_HEALTH_COST_DIVISOR;
 	public static final ModConfigSpec.BooleanValue MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE;
+	public static final ModConfigSpec.BooleanValue MOB_CATCHER_DISALLOW_INVENTORY_ENTITIES;
 	public static final ModConfigSpec.IntValue ALCHEMY_SCAN_INTERVAL_TICKS;
 	public static final ModConfigSpec.IntValue ALCHEMY_SCAN_RANGE;
 	public static final ModConfigSpec.DoubleValue ALCHEMY_HURT_DEFAULT_THRESHOLD;
@@ -36,6 +37,9 @@ public final class Config {
 		MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE = builder
 				.comment("Whether bosses can be captured while in creative mode.")
 				.define("allowBossCaptureInCreative", true);
+		MOB_CATCHER_DISALLOW_INVENTORY_ENTITIES = builder
+				.comment("Whether mobs exposing inventories or container menus cannot be captured.")
+				.define("disallowInventoryEntities", false);
 		builder.pop();
 
 		builder.comment("Alchemy Upgrade settings").push("alchemy");

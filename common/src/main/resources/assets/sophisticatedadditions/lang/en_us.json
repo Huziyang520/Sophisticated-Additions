@@ -112,6 +112,8 @@
   "sophisticatedadditions.configuration.mob_catcher.basicMaxSlotCost.tooltip": "Maximum slot cost that a basic Mob Catcher Upgrade can hold.",
   "sophisticatedadditions.configuration.mob_catcher.advancedMaxSlotCost": "Advanced Upgrade Capacity Limit",
   "sophisticatedadditions.configuration.mob_catcher.advancedMaxSlotCost.tooltip": "Maximum slot cost that an Advanced Mob Catcher Upgrade can hold.",
+  "sophisticatedadditions.configuration.mob_catcher.sizeCostFactor": "Size Cost Factor",
+  "sophisticatedadditions.configuration.mob_catcher.sizeCostFactor.tooltip": "Weight applied to the mob body volume when calculating occupied slots.",
   "sophisticatedadditions.configuration.mob_catcher.allowBossCaptureInCreative": "Allow Boss Capture in Creative",
   "sophisticatedadditions.configuration.mob_catcher.allowBossCaptureInCreative.tooltip": "When enabled, creative players can capture boss mobs.",
   "sophisticatedadditions.configuration.alchemy": "Alchemy Upgrade",

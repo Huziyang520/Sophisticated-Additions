@@ -112,6 +112,8 @@
   "sophisticatedadditions.configuration.mob_catcher.basicMaxSlotCost.tooltip": "基础生物捕捉升级可容纳的最大占格数。",
   "sophisticatedadditions.configuration.mob_catcher.advancedMaxSlotCost": "高级升级容量上限",
   "sophisticatedadditions.configuration.mob_catcher.advancedMaxSlotCost.tooltip": "高级生物捕捉升级可容纳的最大占格数。",
+  "sophisticatedadditions.configuration.mob_catcher.sizeCostFactor": "体型占用系数",
+  "sophisticatedadditions.configuration.mob_catcher.sizeCostFactor.tooltip": "按生物碰撞箱体积计算占格数时应用的权重。",
   "sophisticatedadditions.configuration.mob_catcher.allowBossCaptureInCreative": "创造模式可捕捉 Boss",
   "sophisticatedadditions.configuration.mob_catcher.allowBossCaptureInCreative.tooltip": "开启后创造模式玩家可以捕捉 Boss 生物。",
   "sophisticatedadditions.configuration.alchemy": "炼金升级",

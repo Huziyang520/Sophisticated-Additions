@@ -6,6 +6,7 @@ public final class Config {
 	public static final ModConfigSpec SPEC;
 	public static final ModConfigSpec.IntValue MOB_CATCHER_BASIC_MAX_SLOT_COST;
 	public static final ModConfigSpec.IntValue MOB_CATCHER_ADVANCED_MAX_SLOT_COST;
+	public static final ModConfigSpec.DoubleValue MOB_CATCHER_SIZE_COST_FACTOR;
 	public static final ModConfigSpec.BooleanValue MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE;
 	public static final ModConfigSpec.IntValue ALCHEMY_SCAN_INTERVAL_TICKS;
 	public static final ModConfigSpec.IntValue ALCHEMY_SCAN_RANGE;
@@ -21,6 +22,9 @@ public final class Config {
 		MOB_CATCHER_ADVANCED_MAX_SLOT_COST = builder
 				.comment("Maximum slot cost an Advanced Mob Catcher Upgrade can hold.")
 				.defineInRange("advancedMaxSlotCost", 72, 1, 2048);
+		MOB_CATCHER_SIZE_COST_FACTOR = builder
+				.comment("Weight applied to the mob body volume when calculating occupied slots.")
+				.defineInRange("sizeCostFactor", 1.5D, 0.25D, 10.0D);
 		MOB_CATCHER_ALLOW_BOSS_CAPTURE_IN_CREATIVE = builder
 				.comment("Whether bosses can be captured while in creative mode.")
 				.define("allowBossCaptureInCreative", true);

@@ -467,7 +467,8 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 		}
 
 		@Override
-		public boolean isItemValid(int slot, ItemStack stack) {
+		public boolean isItemValid(int slot, net.fabricmc.fabric.api.transfer.v1.item.ItemVariant resource) {
+			ItemStack stack = resource.toStack(1);
 			return stack.isEmpty() || isValidAlchemyItem(stack);
 		}
 	}

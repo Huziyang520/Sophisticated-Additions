@@ -50,7 +50,7 @@ public enum AlchemyCondition {
 	}
 
 	public float defaultValue() {
-		return this == HURT ? (float) Config.ALCHEMY_HURT_DEFAULT_THRESHOLD.get() : -1.0F;
+		return this == HURT ? Config.ALCHEMY_HURT_DEFAULT_THRESHOLD.get().floatValue() : -1.0F;
 	}
 
 	public AlchemyCondition next() {

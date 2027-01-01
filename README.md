@@ -2,6 +2,8 @@
 
 An independent addon for the Sophisticated series that brings back a selection of upgrades and items on top of Sophisticated Core.
 
+![Upgrades preview](https://raw.githubusercontent.com/Huziyang520/Sophisticated-Additions/master/upgrades_preview.png)
+
 ## 📜 License & Copyright Notice
 
 * This project is licensed under the **MIT License**; see [LICENSE](LICENSE).
@@ -43,3 +45,19 @@ Sophisticated Additions requires **Sophisticated Core**. Full gameplay with back
 ## 📦 前置
 
 精妙补充需要 **精妙核心** 作为前置；要完整体验背包相关玩法，还需要安装 **精妙背包**。
+
+---
+
+> ## **Sophisticated Additions**
+>
+> 🧩 **Prerequisites:** Sophisticated Core (Unofficial Fabric Continuation)
+>
+> 🗂️ **Repository:** [Huziyang520/Sophisticated-Additions](https://github.com/Huziyang520/Sophisticated-Additions)
+>
+> 🐛 **Issues:** [issue.mengcai.online](https://issue.mengcai.online/)
+>
+> 💬 **Backup feedback:** [issue.mengcai.online](https://issue.mengcai.online/)
+>
+> 📜 **License:** MIT
+>
+> 👤 **Author:** Huziyang520

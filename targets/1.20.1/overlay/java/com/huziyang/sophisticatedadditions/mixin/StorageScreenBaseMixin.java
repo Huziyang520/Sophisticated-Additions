@@ -97,8 +97,10 @@ public abstract class StorageScreenBaseMixin {
 				float scale = 30.0F * (height / 70.0F) * (1.8F / entityHeight);
 				scale = Math.max(4.0F, Math.min(scale, 80.0F));
 				int centerX = screenX + width / 2;
-				int centerY = screenY + height / 2;
-				InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, centerX, centerY, (int) scale, mouseX - centerX, mouseY - centerY, preview);
+				double renderedHeight = scale * entityHeight;
+				int feetY = (int) Math.round(screenY + (height + renderedHeight) * 0.5D);
+				int bodyCenterY = (int) Math.round(feetY - renderedHeight * 0.5D);
+				InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, centerX, feetY, (int) scale, centerX - mouseX, bodyCenterY - mouseY, preview);
 				continue;
 			}
 			ItemStack icon = getMobIcon(mob);

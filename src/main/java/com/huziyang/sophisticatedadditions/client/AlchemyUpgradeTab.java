@@ -67,6 +67,14 @@ public class AlchemyUpgradeTab extends UpgradeSettingsTab<AlchemyUpgradeContaine
 					if (getContainer().hasNoFilter(slot)) {
 						return List.of();
 					}
+					if (getContainer().getCondition(slot) == AlchemyCondition.HURT) {
+						float value = getContainer().getValue(slot);
+						if (value <= 0.0F) {
+							value = AlchemyCondition.HURT.defaultValue();
+						}
+						int percent = Math.round(value * 100.0F);
+						return List.of(Component.translatable("gui.sophisticatedadditions.upgrades.buttons.alchemy_condition_hurt", percent + "%"));
+					}
 					return super.getTooltip(data);
 				}
 			});

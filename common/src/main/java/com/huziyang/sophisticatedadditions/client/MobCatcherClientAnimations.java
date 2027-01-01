@@ -40,7 +40,7 @@ public final class MobCatcherClientAnimations {
 			ANIMATIONS.remove(entity.getId());
 			return;
 		}
-		float progress = Mth.clamp(rawProgress, 0.0F, 1.0F);
+		float progress = Math.max(0.0F, Math.min(1.0F, rawProgress));
 		float eased = progress * progress * (3.0F - 2.0F * progress);
 		float remaining = Math.max(0.001F, 1.0F - eased);
 		float renderScale = 1.0F;

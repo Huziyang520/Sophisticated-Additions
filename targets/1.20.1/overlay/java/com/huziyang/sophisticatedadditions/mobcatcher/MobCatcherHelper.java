@@ -46,7 +46,7 @@ import java.util.UUID;
 
 public final class MobCatcherHelper {
 	private static final TagKey<EntityType<?>> CAPTURING_NOT_SUPPORTED = TagKey.create(Registries.ENTITY_TYPE,
-			ResourceLocation.fromNamespaceAndPath("c", "capturing_not_supported"));
+			new ResourceLocation("c", "capturing_not_supported"));
 	private static final ThreadLocal<Boolean> QUERYING_SLOTS = ThreadLocal.withInitial(() -> Boolean.FALSE);
 	private static final ThreadLocal<Set<Integer>> SORT_SKIPPED_SLOTS = new ThreadLocal<>();
 	private static final Map<ServerLevel, List<CaptureAnimation>> CAPTURE_ANIMATIONS = new IdentityHashMap<>();

@@ -158,7 +158,7 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 		if (entity instanceof LivingEntity living) {
 			tryUseOn(living);
 		} else {
-			int scanRange = Config.ALCHEMY_SCAN_RANGE.getAsInt();
+			int scanRange = Config.ALCHEMY_SCAN_RANGE.get();
 			for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(scanRange), this::isTargetAllowed)) {
 				tryUseOn(candidate);
 				if (consuming) {
@@ -167,7 +167,7 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 			}
 		}
 		if (!consuming) {
-			nextScanTick = level.getGameTime() + Config.ALCHEMY_SCAN_INTERVAL_TICKS.getAsInt();
+			nextScanTick = level.getGameTime() + Config.ALCHEMY_SCAN_INTERVAL_TICKS.get();
 		}
 	}
 
@@ -186,13 +186,13 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 			ItemStack remainder = applyConsumedItem(level, target, item);
 			if (!remainder.isEmpty()) {
 				ITrackedContentsItemHandler inventory = storageWrapper.getInventoryForUpgradeProcessing();
-				ItemStack leftover = inventory.insertItem(remainder, false);
+				ItemStack leftover = insertIntoInventory(inventory, remainder);
 				if (!leftover.isEmpty()) {
 					Block.popResource(level, target.blockPosition(), leftover);
 				}
 			}
 		}
-		nextScanTick = level.getGameTime() + Config.ALCHEMY_SCAN_INTERVAL_TICKS.getAsInt();
+		nextScanTick = level.getGameTime() + Config.ALCHEMY_SCAN_INTERVAL_TICKS.get();
 	}
 
 	private ItemStack applyConsumedItem(Level level, LivingEntity target, ItemStack single) {
@@ -376,6 +376,29 @@ public class AlchemyUpgradeWrapper extends UpgradeWrapperBase<AlchemyUpgradeWrap
 			return conditionForEffect(food.getEffects().get(0).getFirst().getEffect());
 		}
 		return AlchemyCondition.NEVER;
+	}
+
+	private static ItemStack insertIntoInventory(ITrackedContentsItemHandler inventory, ItemStack stack) {
+		ItemStack remaining = stack.copy();
+		for (int slot = 0; slot < inventory.getSlotCount() && !remaining.isEmpty(); slot++) {
+			ItemStack existing = inventory.getStackInSlot(slot);
+			int limit = Math.min(inventory.getSlotLimit(slot), existing.isEmpty() ? remaining.getMaxStackSize() : existing.getMaxStackSize());
+			if (!existing.isEmpty() && ItemStack.isSameItemSameTags(existing, remaining) && existing.getCount() < limit) {
+				int moved = Math.min(remaining.getCount(), limit - existing.getCount());
+				existing.grow(moved);
+				remaining.shrink(moved);
+				inventory.setStackInSlot(slot, existing);
+			}
+		}
+		for (int slot = 0; slot < inventory.getSlotCount() && !remaining.isEmpty(); slot++) {
+			if (inventory.getStackInSlot(slot).isEmpty()) {
+				int limit = Math.min(inventory.getSlotLimit(slot), remaining.getMaxStackSize());
+				int moved = Math.min(remaining.getCount(), limit);
+				inventory.setStackInSlot(slot, remaining.copyWithCount(moved));
+				remaining.shrink(moved);
+			}
+		}
+		return remaining;
 	}
 
 	private static final java.util.Map<MobEffect, AlchemyCondition> EFFECT_CONDITIONS = java.util.Map.of(

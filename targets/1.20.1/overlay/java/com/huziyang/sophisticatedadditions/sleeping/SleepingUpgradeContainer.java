@@ -14,7 +14,7 @@ public class SleepingUpgradeContainer extends UpgradeContainerBase<SleepingUpgra
 	}
 
 	@Override
-	public void handlePacket(CompoundTag data) {
+	public void handleMessage(CompoundTag data) {
 		if (data.getBoolean(DATA_ACTION)) {
 			SleepingUpgradeHelper.handleGuiAction(player, upgradeWrapper);
 		} else if (data.contains(DATA_KEY_INTERACTION)) {

@@ -24,7 +24,7 @@ public record CapturedMob(UUID id, ResourceLocation entityType, CompoundTag enti
 	}
 
 	public static CapturedMob fromTag(CompoundTag tag) {
-		return new CapturedMob(tag.getUUID("id"), ResourceLocation.parse(tag.getString("entity_type")),
+		return new CapturedMob(tag.getUUID("id"), new ResourceLocation(tag.getString("entity_type")),
 				tag.getCompound("entity_tag"), tag.getInt("slot"), tag.getInt("width"), tag.getInt("height"),
 				tag.getInt("cost"), tag.getBoolean("hostile"), tag.getString("name"),
 				tag.getInt("current_health"), tag.getInt("max_health"));

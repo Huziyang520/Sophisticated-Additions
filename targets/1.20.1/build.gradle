@@ -53,13 +53,16 @@ def overlaidJava = [
         'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherCapturePayload.java',
         'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherHelper.java',
         'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherReleasePayload.java',
+        'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherUpgradeItem.java',
         'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherUpgradeWrapper.java',
         'java/com/huziyang/sophisticatedadditions/sleeping/SleepingBagBlock.java',
         'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeContainer.java',
         'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeHelper.java',
+        'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeItem.java',
         'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeWrapper.java',
         'java/com/huziyang/sophisticatedadditions/stack/StackConversionItem.java',
         'java/com/huziyang/sophisticatedadditions/stack/StackTiers.java',
+        'java/com/huziyang/sophisticatedadditions/util/PlayerStorages.java',
         'java/com/huziyang/sophisticatedadditions/util/StateData.java'
 ]
 
@@ -82,6 +85,8 @@ sourceSets {
 loom {
     runtimeOnlyLog4j = true
 
+    accessWidenerPath = file('overlay/resources/sophisticatedadditions.accesswidener')
+
     mixin {
         defaultRefmapName = "${mod_id}.refmap.json"
     }
@@ -101,6 +106,7 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:$project.fabric_version")
 
     modImplementation(files('libs/sophisticatedcore.jar'))
+    modCompileOnly(files('libs/sophisticatedbackpacks.jar'))
     modImplementation(files('libs/forgeconfigapiport.jar'))
     modCompileOnly(fileTree(dir: 'libs/portinglib', include: ['*.jar']))
     modCompileOnly(files('libs/modmenu.jar'))

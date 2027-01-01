@@ -29,7 +29,7 @@ public class AlchemyUpgradeContainer extends UpgradeContainerBase<AlchemyUpgrade
 	}
 
 	@Override
-	public void handlePacket(CompoundTag data) {
+	public void handleMessage(CompoundTag data) {
 		if (data.contains(TAG_CONDITION)) {
 			int slot = data.getInt(TAG_SLOT);
 			if (slot >= 0 && slot < getSlots().size()) {

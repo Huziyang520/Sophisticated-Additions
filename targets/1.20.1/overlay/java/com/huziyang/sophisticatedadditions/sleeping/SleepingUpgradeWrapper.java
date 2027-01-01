@@ -84,7 +84,7 @@ public class SleepingUpgradeWrapper extends UpgradeWrapperBase<SleepingUpgradeWr
 		if (server == null) {
 			return false;
 		}
-		ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(getBagDimension()));
+		ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(getBagDimension()));
 		ServerLevel level = server.getLevel(dimension);
 		return level != null && level.getBlockState(getBagPos()).is(ModBlocks.SLEEPING_BAG.get());
 	}

@@ -23,7 +23,7 @@ public class ModItems {
 
 		private Holder(T item, String name) {
 			this.item = item;
-			this.id = ResourceLocation.fromNamespaceAndPath(SophisticatedAdditions.MOD_ID, name);
+			this.id = new ResourceLocation(SophisticatedAdditions.MOD_ID, name);
 		}
 
 		@Override

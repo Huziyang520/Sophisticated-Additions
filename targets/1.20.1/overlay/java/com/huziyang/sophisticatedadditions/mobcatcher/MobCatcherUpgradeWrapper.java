@@ -47,7 +47,7 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 	}
 
 	public int getMaxSlotCost() {
-		return isAdvanced() ? Config.MOB_CATCHER_ADVANCED_MAX_SLOT_COST.getAsInt() : Config.MOB_CATCHER_BASIC_MAX_SLOT_COST.getAsInt();
+		return isAdvanced() ? Config.MOB_CATCHER_ADVANCED_MAX_SLOT_COST.get() : Config.MOB_CATCHER_BASIC_MAX_SLOT_COST.get();
 	}
 
 	public List<CapturedMob> getCapturedMobs() {
@@ -173,10 +173,10 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 		double width = Math.max(0.25D, entity.getBbWidth());
 		double height = Math.max(0.25D, entity.getBbHeight());
 		double maxHealth = Math.max(1.0D, Math.max(entity.getMaxHealth(), entity.getHealth()));
-		double rawCost = 1.0D + width * height * Config.MOB_CATCHER_SIZE_COST_FACTOR.getAsDouble()
-				+ maxHealth / Config.MOB_CATCHER_HEALTH_COST_DIVISOR.getAsDouble();
+		double rawCost = 1.0D + width * height * Config.MOB_CATCHER_SIZE_COST_FACTOR.get()
+				+ maxHealth / Config.MOB_CATCHER_HEALTH_COST_DIVISOR.get();
 		if (hostile) {
-			rawCost *= Config.MOB_CATCHER_HOSTILE_COST_MULTIPLIER.getAsDouble();
+			rawCost *= Config.MOB_CATCHER_HOSTILE_COST_MULTIPLIER.get();
 		}
 		return Math.max(1, (int) Math.ceil(rawCost));
 	}

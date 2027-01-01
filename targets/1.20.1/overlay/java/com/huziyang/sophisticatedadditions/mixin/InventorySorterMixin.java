@@ -28,7 +28,7 @@ public abstract class InventorySorterMixin {
 	}
 
 	@Inject(method = SORT_HANDLER, at = @At("RETURN"))
-	private static void sophisticatedAdditions$endSkipCapturedMobSlots(IItemHandlerSimpleInserter handler,
+	private static void sophisticatedAdditions$endSkipCapturedMobSlots(SlottedStackStorage handler,
 			Comparator<? super Map.Entry<ItemStackKey, Integer>> comparator, Set<Integer> noSortSlots, CallbackInfo ci) {
 		MobCatcherHelper.endSortSkippingOccupiedSlots();
 	}

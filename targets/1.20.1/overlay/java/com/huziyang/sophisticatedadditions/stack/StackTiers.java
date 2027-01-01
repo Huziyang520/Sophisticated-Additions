@@ -8,11 +8,11 @@ import net.minecraft.world.item.ItemStack;
 
 public final class StackTiers {
 	private static final ResourceLocation[] IDS = {
-			ResourceLocation.fromNamespaceAndPath("sophisticatedbackpacks", "stack_upgrade_starter_tier"),
-			ResourceLocation.fromNamespaceAndPath("sophisticatedbackpacks", "stack_upgrade_tier_1"),
-			ResourceLocation.fromNamespaceAndPath("sophisticatedbackpacks", "stack_upgrade_tier_2"),
-			ResourceLocation.fromNamespaceAndPath("sophisticatedbackpacks", "stack_upgrade_tier_3"),
-			ResourceLocation.fromNamespaceAndPath("sophisticatedbackpacks", "stack_upgrade_tier_4")
+			new ResourceLocation("sophisticatedbackpacks", "stack_upgrade_starter_tier"),
+			new ResourceLocation("sophisticatedbackpacks", "stack_upgrade_tier_1"),
+			new ResourceLocation("sophisticatedbackpacks", "stack_upgrade_tier_2"),
+			new ResourceLocation("sophisticatedbackpacks", "stack_upgrade_tier_3"),
+			new ResourceLocation("sophisticatedbackpacks", "stack_upgrade_tier_4")
 	};
 	public static final int MAX_TIER = 4;
 

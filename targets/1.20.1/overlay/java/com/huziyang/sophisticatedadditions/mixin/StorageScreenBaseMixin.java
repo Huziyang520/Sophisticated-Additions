@@ -3,6 +3,7 @@ package com.huziyang.sophisticatedadditions.mixin;
 import com.huziyang.sophisticatedadditions.mobcatcher.CapturedMob;
 import com.huziyang.sophisticatedadditions.mobcatcher.MobCatcherHelper;
 import com.huziyang.sophisticatedadditions.mobcatcher.MobCatcherReleasePayload;
+import net.minecraft.network.FriendlyByteBuf;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -56,7 +57,9 @@ public abstract class StorageScreenBaseMixin {
 		if (mob == null) {
 			return;
 		}
-		ClientPlayNetworking.send(new MobCatcherReleasePayload(mob.id()));
+		FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+		buf.writeUUID(mob.id());
+		ClientPlayNetworking.send(MobCatcherReleasePayload.CHANNEL, buf);
 		cir.setReturnValue(true);
 	}
 
@@ -93,7 +96,9 @@ public abstract class StorageScreenBaseMixin {
 				scale = Math.max(4.0F, Math.min(scale, 80.0F));
 				int screenX = screen.getLeftX() + x;
 				int screenY = screen.getTopY() + y;
-				InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, screenX, screenY, screenX + width, screenY + height, scale, 0.0625F, preview);
+				int centerX = screenX + width / 2;
+				int centerY = screenY + height / 2;
+				InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, centerX, centerY, (int) scale, mouseX - centerX, mouseY - centerY, preview);
 				continue;
 			}
 			ItemStack icon = getMobIcon(mob);

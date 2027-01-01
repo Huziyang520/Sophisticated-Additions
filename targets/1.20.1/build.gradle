@@ -69,9 +69,14 @@ def overlaidJava = [
         'java/com/huziyang/sophisticatedadditions/util/StateData.java'
 ]
 
+def overlayResourcePaths = fileTree('overlay/resources').files.collect {
+    file('overlay/resources').toPath().toAbsolutePath().normalize().relativize(it.toPath().toAbsolutePath().normalize()).toString().replace('\\', '/')
+}
+
 def syncShared = tasks.register('syncShared', Sync) {
     from(file('../../src/main')) {
         exclude overlaidJava
+        exclude overlayResourcePaths.collect { 'resources/' + it }
     }
     into(sharedDir)
 }

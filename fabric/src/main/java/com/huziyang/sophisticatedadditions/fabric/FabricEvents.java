@@ -1,6 +1,7 @@
 package com.huziyang.sophisticatedadditions.fabric;
 
 import com.huziyang.sophisticatedadditions.init.ModBlocks;
+import com.huziyang.sophisticatedadditions.mobcatcher.MobCatcherHelper;
 import com.huziyang.sophisticatedadditions.sleeping.SleepingUpgradeHelper;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;

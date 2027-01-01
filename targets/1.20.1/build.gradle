@@ -45,6 +45,7 @@ def overlaidJava = [
         'java/com/huziyang/sophisticatedadditions/init/ModDataComponents.java',
         'java/com/huziyang/sophisticatedadditions/init/ModItems.java',
         'java/com/huziyang/sophisticatedadditions/mixin/EntityRendererMixin.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/InventoryHandlerMixin.java',
         'java/com/huziyang/sophisticatedadditions/mixin/InventorySorterMixin.java',
         'java/com/huziyang/sophisticatedadditions/mixin/StorageContainerMenuBaseMixin.java',
         'java/com/huziyang/sophisticatedadditions/mixin/StorageScreenBaseMixin.java',

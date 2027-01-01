@@ -19,7 +19,7 @@ import java.util.Set;
 public abstract class InventorySorterMixin {
 	private static final String SORT_HANDLER = "sortHandler(Lio/github/fabricators_of_create/porting_lib/transfer/item/SlottedStackStorage;Ljava/util/Comparator;Ljava/util/Set;)V";
 
-	@Inject(method = SORT_HANDLER, at = @At("HEAD"))
+	@Inject(method = SORT_HANDLER, at = @At("HEAD"), remap = false)
 	private static void sophisticatedAdditions$beginSkipCapturedMobSlots(SlottedStackStorage handler,
 			Comparator<? super Map.Entry<ItemStackKey, Integer>> comparator, Set<Integer> noSortSlots, CallbackInfo ci) {
 		if (handler instanceof InventoryHandler inventoryHandler) {
@@ -27,7 +27,7 @@ public abstract class InventorySorterMixin {
 		}
 	}
 
-	@Inject(method = SORT_HANDLER, at = @At("RETURN"))
+	@Inject(method = SORT_HANDLER, at = @At("RETURN"), remap = false)
 	private static void sophisticatedAdditions$endSkipCapturedMobSlots(SlottedStackStorage handler,
 			Comparator<? super Map.Entry<ItemStackKey, Integer>> comparator, Set<Integer> noSortSlots, CallbackInfo ci) {
 		MobCatcherHelper.endSortSkippingOccupiedSlots();

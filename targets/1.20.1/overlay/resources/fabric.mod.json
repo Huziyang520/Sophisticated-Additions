@@ -34,11 +34,11 @@
         "java": ">=17",
         "fabric-api": "*",
         "sophisticatedcore": "*",
+        "sophisticatedbackpacks": "*",
         "forgeconfigapiport": ">=8.0.0",
         "neoconfigurationscreenport": ">=0.7.7"
     },
     "suggests": {
-        "sophisticatedbackpacks": "*",
         "modmenu": "*"
     }
 }

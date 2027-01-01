@@ -29,6 +29,34 @@ repositories {
 
 def sharedDir = layout.buildDirectory.dir('shared')
 def overlaidJava = [
+        'java/com/huziyang/sophisticatedadditions/SophisticatedAdditions.java',
+        'java/com/huziyang/sophisticatedadditions/alchemy/AlchemyUpgradeContainer.java',
+        'java/com/huziyang/sophisticatedadditions/alchemy/AlchemyUpgradeWrapper.java',
+        'java/com/huziyang/sophisticatedadditions/client/AlchemyUpgradeTab.java',
+        'java/com/huziyang/sophisticatedadditions/client/MobCatcherClientAnimations.java',
+        'java/com/huziyang/sophisticatedadditions/fabric/FabricEvents.java',
+        'java/com/huziyang/sophisticatedadditions/fabric/FabricModMenuIntegration.java',
+        'java/com/huziyang/sophisticatedadditions/fabric/SophisticatedAdditionsFabric.java',
+        'java/com/huziyang/sophisticatedadditions/init/ModBlocks.java',
+        'java/com/huziyang/sophisticatedadditions/init/ModDataComponents.java',
+        'java/com/huziyang/sophisticatedadditions/init/ModItems.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/EntityRendererMixin.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/InventorySorterMixin.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/StorageContainerMenuBaseMixin.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/StorageScreenBaseMixin.java',
+        'java/com/huziyang/sophisticatedadditions/mixin/ZombieVillagerAccessor.java',
+        'java/com/huziyang/sophisticatedadditions/mobcatcher/CapturedMob.java',
+        'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherCapturePayload.java',
+        'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherHelper.java',
+        'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherReleasePayload.java',
+        'java/com/huziyang/sophisticatedadditions/mobcatcher/MobCatcherUpgradeWrapper.java',
+        'java/com/huziyang/sophisticatedadditions/sleeping/SleepingBagBlock.java',
+        'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeContainer.java',
+        'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeHelper.java',
+        'java/com/huziyang/sophisticatedadditions/sleeping/SleepingUpgradeWrapper.java',
+        'java/com/huziyang/sophisticatedadditions/stack/StackConversionItem.java',
+        'java/com/huziyang/sophisticatedadditions/stack/StackTiers.java',
+        'java/com/huziyang/sophisticatedadditions/util/StateData.java'
 ]
 
 def syncShared = tasks.register('syncShared', Sync) {
@@ -70,6 +98,7 @@ dependencies {
 
     modImplementation(files('libs/sophisticatedcore.jar'))
     modImplementation(files('libs/forgeconfigapiport.jar'))
+    modCompileOnly(fileTree(dir: 'libs/portinglib', include: ['*.jar']))
     modCompileOnly(files('libs/modmenu.jar'))
     compileOnly("javax.annotation:javax.annotation-api:1.3.2")
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")

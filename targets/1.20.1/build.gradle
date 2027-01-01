@@ -70,6 +70,7 @@ dependencies {
 
     modImplementation(files('libs/sophisticatedcore.jar'))
     modImplementation(files('libs/forgeconfigapiport.jar'))
+    modCompileOnly(fileTree(dir: 'libs/portinglib', include: ['*.jar']))
     modCompileOnly(files('libs/modmenu.jar'))
     modCompileOnly(files('libs/neoconfigurationscreenport.jar'))
     compileOnly("javax.annotation:javax.annotation-api:1.3.2")

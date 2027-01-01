@@ -162,30 +162,14 @@ public class MobCatcherUpgradeWrapper extends UpgradeWrapperBase<MobCatcherUpgra
 		return Math.max(1, (int) Math.ceil(rawCost));
 	}
 
-	public static int[] getFootprint(LivingEntity entity, int slotCost) {
-		int maxColumns = 12;
-		int maxRows = 10;
-		int maxWidth = Math.max(1, Math.min(maxColumns, slotCost));
-		double targetAspect = Math.max(0.5D, Math.min(2.0D, entity.getBbWidth() / Math.max(0.25D, entity.getBbHeight())));
-		int bestWidth = 1;
-		int bestHeight = Math.max(1, Math.min(maxRows, slotCost));
-		double bestError = Double.MAX_VALUE;
-		int bestArea = Integer.MAX_VALUE;
-		for (int width = 1; width <= maxWidth; width++) {
-			int height = (slotCost + width - 1) / width;
-			if (height > maxRows) {
-				continue;
-			}
-			double aspectError = Math.abs(Math.log(((double) width / height) / targetAspect));
-			int area = width * height;
-			if (aspectError < bestError - 1.0E-6D || (Math.abs(aspectError - bestError) <= 1.0E-6D && area < bestArea)) {
-				bestError = aspectError;
-				bestArea = area;
-				bestWidth = width;
-				bestHeight = height;
-			}
-		}
-		return new int[]{bestWidth, bestHeight};
+	public static int[] getFootprint(LivingEntity entity) {
+		double width = Math.max(0.25D, entity.getBbWidth());
+		double height = Math.max(0.25D, entity.getBbHeight());
+		double maxHealth = Math.max(1.0D, Math.max(entity.getMaxHealth(), entity.getHealth()));
+		int extraBulk = (int) Math.floor(width * height * maxHealth / 300.0D);
+		int slotsWidth = Math.max(1, (int) Math.round(2.8D * Math.sqrt(width)) + extraBulk);
+		int slotsHeight = Math.max(1, (int) Math.round(2.8D * Math.sqrt(height)) + extraBulk);
+		return new int[]{Math.min(12, slotsWidth), Math.min(10, slotsHeight)};
 	}
 
 	public static CompoundTag saveEntity(LivingEntity entity, ServerLevel level) {

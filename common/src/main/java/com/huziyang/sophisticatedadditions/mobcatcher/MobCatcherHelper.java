@@ -188,7 +188,7 @@ public final class MobCatcherHelper {
 		if (cost > maxSlotCost) {
 			return fail(player, "too_large");
 		}
-		int[] footprint = MobCatcherUpgradeWrapper.getFootprint(entity, cost);
+		int[] footprint = MobCatcherUpgradeWrapper.getFootprint(entity);
 		int slot = catcher.findFreeSlot(footprint[0], footprint[1]);
 		if (slot < 0) {
 			player.sendOverlayMessage(Component.translatable("gui.sophisticatedadditions.status.mob_catcher_no_space"));

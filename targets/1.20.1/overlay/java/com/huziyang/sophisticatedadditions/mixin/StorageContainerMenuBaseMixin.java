@@ -17,10 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(StorageContainerMenuBase.class)
 public abstract class StorageContainerMenuBaseMixin {
-	@Shadow
+	@Shadow(remap = false)
 	public abstract int getTotalSlotsNumber();
 
-	@Shadow
+	@Shadow(remap = false)
 	protected abstract boolean isUpgradeSlot(int slot);
 
 	private AbstractContainerMenu sophisticatedAdditions$menu() {

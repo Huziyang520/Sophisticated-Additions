@@ -47,7 +47,7 @@ public abstract class StorageScreenBaseMixin {
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void sophisticatedAdditions$releaseCapturedMob(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-		if (event.button() != 1) {
+		if (event.button() != 0) {
 			return;
 		}
 		StorageScreenBase<?> screen = (StorageScreenBase<?>) (Object) this;

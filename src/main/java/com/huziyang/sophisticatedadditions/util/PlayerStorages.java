@@ -6,11 +6,30 @@ import net.minecraft.world.item.ItemStack;
 import net.p3pp3rf1y.sophisticatedcore.api.IStorageWrapper;
 import net.p3pp3rf1y.sophisticatedcore.inventory.StorageWrapperRepository;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public final class PlayerStorages {
+	private static final Class<?> BACKPACK_ITEM_CLASS;
+	private static final Method BACKPACK_FROM_STACK;
+
+	static {
+		Class<?> itemClass = null;
+		Method fromStack = null;
+		try {
+			itemClass = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem");
+			fromStack = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper")
+					.getMethod("fromStack", ItemStack.class);
+		} catch (ClassNotFoundException | NoSuchMethodException ignored) {
+			itemClass = null;
+			fromStack = null;
+		}
+		BACKPACK_ITEM_CLASS = itemClass;
+		BACKPACK_FROM_STACK = fromStack;
+	}
+
 	private PlayerStorages() {
 	}
 
@@ -35,14 +54,28 @@ public final class PlayerStorages {
 		if (stack.isEmpty()) {
 			return Optional.empty();
 		}
-		return StorageWrapperRepository.getExistingStorageWrapper(stack, IStorageWrapper.class);
+		Optional<IStorageWrapper> existing = StorageWrapperRepository.getExistingStorageWrapper(stack, IStorageWrapper.class);
+		if (existing.isPresent()) {
+			return existing;
+		}
+		if (BACKPACK_ITEM_CLASS == null || !BACKPACK_ITEM_CLASS.isInstance(stack.getItem())) {
+			return Optional.empty();
+		}
+		try {
+			Object wrapper = BACKPACK_FROM_STACK.invoke(null, stack);
+			if (wrapper instanceof IStorageWrapper storage) {
+				return Optional.of(storage);
+			}
+		} catch (ReflectiveOperationException | RuntimeException ignored) {
+		}
+		return Optional.empty();
 	}
 
 	private static void collect(ItemStack stack, List<IStorageWrapper> result) {
 		if (stack.isEmpty()) {
 			return;
 		}
-		StorageWrapperRepository.getExistingStorageWrapper(stack, IStorageWrapper.class).ifPresent(wrapper -> {
+		wrapperOf(stack).ifPresent(wrapper -> {
 			if (!result.contains(wrapper)) {
 				result.add(wrapper);
 			}
